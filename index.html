@@ -1,0 +1,2636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#101410">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hockey Dev">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Hockey Development</title>
+<style>
+  :root {
+    --bg: #090c0a;
+    --panel: #121914;
+    --panel2: #18221b;
+    --line: #29352c;
+    --green: #a5ff36;
+    --muted: #9aa79b;
+    --white: #f4f8f2;
+    --red: #ff6b6b;
+    --gold: #ffd166;
+    --cyan: #3cc8ff;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(ellipse at top, #17251a 0%, #090c0a 55%);
+    color: var(--white);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    touch-action: pan-x pan-y;
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  button, input, textarea, select, label, summary {
+    touch-action: manipulation;
+  }
+
+  .app {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: env(safe-area-inset-top) 16px calc(96px + env(safe-area-inset-bottom));
+  }
+
+  header {
+    padding: 24px 2px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .logo {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: var(--green);
+    color: #0a1008;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 20px;
+    box-shadow: 0 0 24px #a5ff3630;
+    flex-shrink: 0;
+  }
+
+  h1 {
+    font-size: 20px;
+    margin: 0;
+    letter-spacing: -0.5px;
+  }
+
+  .sub {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+    letter-spacing: 0.4px;
+  }
+
+  .date {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  h2 {
+    font-size: 19px;
+    margin: 4px 0 14px;
+    letter-spacing: -0.3px;
+  }
+
+  h3 {
+    font-size: 15px;
+    margin: 0 0 10px;
+  }
+
+  .panel {
+    background: linear-gradient(145deg, #172019, #111713);
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    padding: 17px;
+    margin: 12px 0;
+    box-shadow: 0 10px 30px #00000040;
+  }
+
+  .hero {
+    background: linear-gradient(120deg, #1c2b1d, #111812 75%);
+    border-color: #3c5633;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid #a5ff3620;
+    border-radius: 50%;
+    right: -75px;
+    top: -80px;
+    box-shadow: 0 0 0 22px #a5ff3608, 0 0 0 45px #a5ff3606;
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--green);
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .hero h2 {
+    font-size: 24px;
+    margin: 7px 0;
+  }
+
+  .hero p {
+    color: #b8c4b8;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 90%;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  .big { font-size: 28px; font-weight: 850; letter-spacing: -1px; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }
+
+  .stats.four {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 520px) {
+    .stats.four {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .stat {
+    background: #0d130f;
+    border: 1px solid var(--line);
+    padding: 13px;
+    border-radius: 14px;
+  }
+
+  .stat .big {
+    font-size: 24px;
+  }
+
+  .stat label {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 3px;
+    letter-spacing: 0.4px;
+  }
+
+  .progress {
+    height: 8px;
+    background: #29332b;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 12px 0 6px;
+  }
+
+  .bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #78d91c, var(--green));
+    border-radius: 10px;
+    transition: width 0.25s ease;
+  }
+
+  /* Buttons */
+  .btn {
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 15px;
+    font-weight: 800;
+    background: var(--green);
+    color: #0a1008;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn.secondary {
+    background: #243027;
+    color: var(--white);
+    border: 1px solid #3b4b3e;
+  }
+
+  .btn.ghost {
+    background: transparent;
+    color: var(--green);
+    border: 1px solid #48623d;
+  }
+
+  .btn.cyan {
+    background: linear-gradient(135deg, #28b8ff, var(--cyan));
+    color: #05131d;
+  }
+
+  .btn.sm {
+    padding: 8px 12px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Checklist & Tasks */
+  .task {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid #263129;
+  }
+
+  .task:last-child {
+    border-bottom: 0;
+  }
+
+  .task-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .check {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 23px;
+    height: 23px;
+    flex: 0 0 23px;
+    border: 1.5px solid #667366;
+    border-radius: 7px;
+    margin: 1px 0 0;
+    cursor: pointer;
+    background: #0d130f;
+    display: grid;
+    place-items: center;
+  }
+
+  .check:checked {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .check:checked::after {
+    content: "✓";
+    color: #0b1009;
+    font-weight: 900;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .task strong {
+    font-size: 13.5px;
+    display: inline-block;
+  }
+
+  .task p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 1.45;
+  }
+
+  .agenda-box {
+    margin-top: 8px;
+    background: #0c1410;
+    border-left: 2px solid var(--green);
+    padding: 6px 10px;
+    border-radius: 0 8px 8px 0;
+    font-size: 11.5px;
+    color: #d1ebd1;
+  }
+
+  .agenda-label {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+
+  .req-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 750;
+    color: #d6f5b0;
+    background: #19261b;
+    border: 1px solid #334a35;
+    padding: 3px 9px;
+    border-radius: 8px;
+  }
+
+  .req-badge.custom-req {
+    color: #c2f5f5;
+    background: #142426;
+    border-color: #29494c;
+  }
+
+  .custom-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #1f3322;
+    color: var(--green);
+    border: 1px solid #3c5c38;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .del-btn {
+    background: #19211b;
+    border: 1px solid #354238;
+    color: var(--muted);
+    border-radius: 8px;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .del-btn:hover, .del-btn:active {
+    color: var(--red);
+    border-color: var(--red);
+  }
+
+  /* Forms & Inputs */
+  input[type="text"], textarea, select {
+    width: 100%;
+    background: #0b110d;
+    color: var(--white);
+    border: 1px solid #3b4b3e;
+    border-radius: 11px;
+    padding: 11px 12px;
+    font-size: 16px;
+    font-family: inherit;
+    outline: none;
+  }
+
+  input[type="text"]:focus, textarea:focus, select:focus {
+    border-color: var(--green);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 70px;
+    line-height: 1.45;
+  }
+
+  .add-box {
+    background: #0e1410;
+    border: 1px solid #263329;
+    border-radius: 14px;
+    padding: 13px;
+    margin-top: 14px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .sr-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  @media (min-width: 560px) {
+    .form-grid {
+      grid-template-columns: 1.4fr 1fr auto;
+    }
+  }
+
+  .field-group {
+    margin-top: 13px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 750;
+    color: var(--muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  /* Quick Template Chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .chip {
+    background: #162119;
+    border: 1px solid #334637;
+    color: #cfe0cf;
+    border-radius: 20px;
+    padding: 6px 11px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .chip:active, .chip:hover {
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  /* Star Rating Selector */
+  .star-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
+  .star-btn {
+    background: #0d130f;
+    border: 1px solid #334236;
+    color: var(--muted);
+    border-radius: 11px;
+    padding: 9px 4px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.12s ease;
+  }
+
+  .star-btn span {
+    display: block;
+    font-size: 9px;
+    font-weight: 600;
+    margin-top: 2px;
+    opacity: 0.9;
+  }
+
+  .star-btn.active {
+    background: #1e311d;
+    border-color: var(--green);
+    color: var(--green);
+    box-shadow: 0 0 14px #a5ff3622;
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #0d120ff2;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--line);
+    padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    z-index: 30;
+  }
+
+  .navinner {
+    width: min(720px, 100%);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+
+  .navbtn {
+    background: transparent;
+    border: 0;
+    color: #8d9b8f;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 8px 2px;
+    border-radius: 11px;
+    cursor: pointer;
+  }
+
+  .navbtn span {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 3px;
+  }
+
+  .navbtn.active {
+    background: #1c2a1e;
+    color: var(--green);
+  }
+
+  .view {
+    display: none;
+  }
+
+  .view.active {
+    display: block;
+  }
+
+  /* Day Picker */
+  .daylist {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin: 12px 0;
+  }
+
+  .day {
+    background: #101711;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 10px 2px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .day b {
+    display: block;
+    color: var(--white);
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+
+  .day.selected {
+    border-color: var(--green);
+    background: #1b2a1b;
+  }
+
+  .day.done b::after {
+    content: " ✓";
+    color: var(--green);
+  }
+
+  .pill {
+    display: inline-block;
+    border-radius: 20px;
+    background: #243326;
+    color: var(--green);
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .pill.gold {
+    background: #332c19;
+    color: var(--gold);
+  }
+
+  .pill.cyan {
+    background: #142c38;
+    color: var(--cyan);
+  }
+
+  /* Details Accordion */
+  details {
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+  }
+
+  details:first-of-type {
+    border-top: 0;
+  }
+
+  summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 750;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .guide-sr {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+    background: #1a281c;
+    border: 1px solid #324a34;
+    padding: 2px 8px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+
+  details p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.55;
+    margin: 8px 0 0;
+  }
+
+  /* Goals & Library Items */
+  .list-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .list-item:last-child {
+    border-bottom: 0;
+  }
+
+  /* History Cards */
+  .hist-card {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hist-card:last-child {
+    border-bottom: 0;
+    padding-bottom: 4px;
+  }
+
+  .hist-box {
+    background: #0d130f;
+    border: 1px solid #243027;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .hist-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  /* AI Generator Modal / Section */
+  .ai-box {
+    background: linear-gradient(135deg, #101c24, #0d1419);
+    border: 1px solid #28546b;
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-90px);
+    background: #1b2b1d;
+    border: 1px solid var(--green);
+    color: var(--white);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    z-index: 60;
+    box-shadow: 0 10px 25px #00000090;
+    transition: transform 0.22s ease;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .empty {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 12px 0;
+  }
+
+  .notice {
+    background: #1b251c;
+    border: 1px solid #3c5138;
+    border-radius: 13px;
+    padding: 12px;
+    color: #c4d0c3;
+    font-size: 11.5px;
+    line-height: 1.5;
+    margin: 12px 0;
+  }
+
+  footer {
+    color: #718073;
+    text-align: center;
+    font-size: 10px;
+    padding: 18px 0;
+    letter-spacing: 0.6px;
+  }
+</style>
+</head>
+<body>
+<div id="toast" class="toast" role="status" aria-live="polite">Saved!</div>
+
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo">HD</div>
+      <div>
+        <h1>Hockey Development</h1>
+        <div class="sub" id="weekSubtitle">WEEK 1 ROTATION · AGENDAS ACTIVE</div>
+      </div>
+    </div>
+    <div class="date" id="todayLabel"></div>
+  </header>
+
+  <!-- ==================== TODAY VIEW ==================== -->
+  <section id="dashboard" class="view active">
+    <div class="panel hero">
+      <div class="eyebrow" id="heroEyebrow">Today's mission (Week 1)</div>
+      <h2 id="heroTitle">Get better today.</h2>
+      <p id="heroDesc">Small, consistent work adds up. Complete today's planned session and review the daily agenda.</p>
+      <div style="margin-top:16px" class="row">
+        <span class="pill" id="heroType">TRAINING DAY</span>
+        <button type="button" class="btn" data-action="go-plan-today">View workout →</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="big" id="weekCount">0/7</div><label>THIS WEEK</label></div>
+      <div class="stat"><div class="big" id="streakCount">0</div><label>DAY STREAK</label></div>
+      <div class="stat"><div class="big" id="historyCount">0</div><label>SESSIONS LOGGED</label></div>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <h3 style="margin:0">Weekly progress &amp; rotation</h3>
+        <span class="small muted" id="weekPercent">0%</span>
+      </div>
+      <div class="progress"><div class="bar" id="weekBar"></div></div>
+      <div class="row" style="margin-top:10px">
+        <span class="small muted" id="currentWeekIndicator">Current: Week 1</span>
+        <button type="button" class="btn secondary sm" data-action="cycle-week">Switch to Next Week ↻</button>
+      </div>
+    </div>
+
+    <!-- TODAY'S CHECKLIST + CUSTOM WORKOUTS -->
+    <div class="panel">
+      <div class="row">
+        <div>
+          <div class="eyebrow">Today's checklist &amp; daily agenda</div>
+          <h3 id="todayWorkTitle" style="margin:6px 0 0">Loading…</h3>
+        </div>
+        <span class="pill" id="todayStatus">NOT STARTED</span>
+      </div>
+
+      <div id="todayTasks" style="margin-top:6px"></div>
+
+      <!-- Add Custom Workout to Today -->
+      <div class="add-box">
+        <div class="eyebrow" style="margin-bottom:8px">+ Add custom workout or drill to today</div>
+        <div class="form-grid">
+          <input id="todayCustomTitle" type="text" maxlength="70" placeholder="Workout / drill (e.g. Wrist shots)">
+          <div class="sr-grid">
+            <input id="todayCustomSets" type="text" maxlength="25" placeholder="Sets (e.g. 3 sets)">
+            <input id="todayCustomReps" type="text" maxlength="30" placeholder="Reps/Time (e.g. 15 reps)">
+          </div>
+          <button type="button" class="btn sm" data-action="add-custom" data-context="today">+ Add workout</button>
+        </div>
+        <div style="margin-top:8px">
+          <input id="todayCustomNote" type="text" maxlength="110" placeholder="Optional agenda / coaching notes">
+        </div>
+        <div id="todaySavedChips" class="chips"></div>
+      </div>
+
+      <div style="margin-top:14px" class="row">
+        <span class="small muted" id="taskProgress">0 of 0 completed</span>
+        <button type="button" class="btn" id="completeBtn" data-action="toggle-complete-today">Complete day</button>
+      </div>
+    </div>
+
+    <!-- WHAT I DID TODAY + RATING + COMMENTS -->
+    <div class="panel">
+      <div class="row">
+        <div>
+          <div class="eyebrow">Daily session log</div>
+          <h3 style="margin:5px 0 0">What I did today &amp; self-rating</h3>
+        </div>
+        <span class="pill gold" id="todayRatingBadge">UNRATED</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="todayActualWork">What I actually did today</label>
+        <textarea id="todayActualWork" data-reflection="actualWork" data-context="today" placeholder="Example: Followed daily agenda, focused on clean form…"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" id="todayRatingCaption">Rate yourself (1–5)</label>
+        <div class="star-row" id="todayRatingRow"></div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="todayComment">Comments / reflection</label>
+        <textarea id="todayComment" data-reflection="comment" data-context="today" placeholder="Example: Felt strong during lateral shuffles…"></textarea>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <span class="small muted">Auto-saves as you type</span>
+        <button type="button" class="btn secondary sm" data-action="save-reflection" data-context="today">Save session log</button>
+      </div>
+    </div>
+
+    <div class="notice">
+      Train smart: at 13, focus on good technique, coach supervision for weights, enough food and sleep, and recovery. Stop if something hurts. Each week's rotating agenda changes your micro-drills automatically!
+    </div>
+  </section>
+
+  <!-- ==================== PLAN VIEW ==================== -->
+  <section id="plan" class="view">
+    <div class="eyebrow" id="planHeaderEyebrow">Your weekly schedule (Week 1)</div>
+    <h2>Training plan &amp; daily agendas</h2>
+    <div class="daylist" id="dayPicker"></div>
+
+    <div class="panel">
+      <div class="row">
+        <div>
+          <div class="eyebrow" id="planDayLabel">MONDAY</div>
+          <h3 id="planTitle" style="font-size:18px;margin:6px 0">Team workout – upper body</h3>
+        </div>
+        <span class="pill" id="planTag">TEAM</span>
+      </div>
+      <p class="small muted" id="planDesc"></p>
+
+      <div id="planTasks" style="margin-top:6px"></div>
+
+      <!-- Add Custom Workout to Selected Day -->
+      <div class="add-box">
+        <div class="eyebrow" style="margin-bottom:8px">+ Add custom workout or drill to this day</div>
+        <div class="form-grid">
+          <input id="planCustomTitle" type="text" maxlength="70" placeholder="Workout / drill name">
+          <div class="sr-grid">
+            <input id="planCustomSets" type="text" maxlength="25" placeholder="Sets (e.g. 3 sets)">
+            <input id="planCustomReps" type="text" maxlength="30" placeholder="Reps/Time (e.g. 10 reps)">
+          </div>
+          <button type="button" class="btn sm" data-action="add-custom" data-context="plan">+ Add workout</button>
+        </div>
+        <div style="margin-top:8px">
+          <input id="planCustomNote" type="text" maxlength="110" placeholder="Optional agenda / coaching notes">
+        </div>
+        <div id="planSavedChips" class="chips"></div>
+      </div>
+
+      <!-- Reflection & Rating for Selected Day -->
+      <div class="field-group" style="border-top:1px solid var(--line);padding-top:14px;margin-top:14px">
+        <label class="field-label" for="planActualWork">What I did on this day</label>
+        <textarea id="planActualWork" data-reflection="actualWork" data-context="plan" placeholder="Log what you actually did on this day…"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" id="planRatingCaption">Rate yourself (1–5)</label>
+        <div class="star-row" id="planRatingRow"></div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="planComment">Comments / reflection</label>
+        <textarea id="planComment" data-reflection="comment" data-context="plan" placeholder="Notes on effort, energy, or what to improve…"></textarea>
+      </div>
+
+      <div class="row" style="margin-top:14px;flex-wrap:wrap">
+        <span class="small muted" id="planStatus">Not logged</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn secondary sm" data-action="save-reflection" data-context="plan">Save session log</button>
+          <button type="button" class="btn sm" id="planLogBtn" data-action="toggle-complete-plan">Log this day</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAVED WORKOUT LIBRARY -->
+    <div class="panel">
+      <div class="row">
+        <div>
+          <div class="eyebrow">Quick-add templates</div>
+          <h3 style="margin:4px 0 0">Saved workout library</h3>
+        </div>
+        <span class="pill" id="savedWorkoutCount">0 SAVED</span>
+      </div>
+      <p class="small muted" style="margin:6px 0 10px">Save favorite drills so you can add them to any day in 1 tap.</p>
+      <div class="form-grid">
+        <input id="libTitle" type="text" maxlength="70" placeholder="Template name (e.g. Shooting – wrist shots)">
+        <div class="sr-grid">
+          <input id="libSets" type="text" maxlength="25" placeholder="Sets (e.g. 4 sets)">
+          <input id="libReps" type="text" maxlength="30" placeholder="Reps/Time (e.g. 25 pucks)">
+        </div>
+        <button type="button" class="btn sm" data-action="save-template">Save template</button>
+      </div>
+      <div id="savedWorkoutList" style="margin-top:10px"></div>
+    </div>
+
+    <!-- EXERCISE INSTRUCTIONS -->
+    <div class="panel">
+      <div class="row" style="margin-bottom:6px">
+        <h3 style="margin:0">Exercise instructions &amp; rep targets</h3>
+        <span class="small muted">Tap to expand</span>
+      </div>
+      <div id="exerciseGuide"></div>
+    </div>
+  </section>
+
+  <!-- ==================== AI GENERATOR VIEW ==================== -->
+  <section id="aigen" class="view">
+    <div class="eyebrow">Artificial Intelligence Training Engine</div>
+    <h2>AI Workout Generator</h2>
+    <p class="small muted">Instantly generate custom weekly rotations, specialized hockey workouts, or targeted recovery micro-agendas with AI-driven prompts.</p>
+
+    <div class="panel ai-box">
+      <div class="row" style="margin-bottom:10px">
+        <div>
+          <div class="eyebrow" style="color:var(--cyan)">Instant Prompt Builder</div>
+          <h3 style="margin:4px 0 0">Choose focus area</h3>
+        </div>
+        <span class="pill cyan">AI POWERED</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="aiPromptSelect">Select Training Goal / Focus</label>
+        <select id="aiPromptSelect">
+          <option value="explosive_speed">Explosive First 3 Strides &amp; Acceleration</option>
+          <option value="puck_control">Elite Stickhandling &amp; Quick Hands</option>
+          <option value="shot_power">Wrist &amp; Snap Shot Power Mechanics</option>
+          <option value="core_stability">Hockey Core &amp; Balance Stability</option>
+          <option value="recovery_mobility">Hip &amp; Ankle Mobility for Skating Depth</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="aiCustomPrompt">Custom Prompt / Instructions</label>
+        <input id="aiCustomPrompt" type="text" maxlength="100" placeholder="e.g., Focus on explosive hip turnarounds and quick release">
+      </div>
+
+      <div style="margin-top:14px" class="row">
+        <span class="small muted">Instantly injects custom agenda into selected day</span>
+        <button type="button" class="btn cyan" data-action="run-ai-generator">Generate Workout with AI ⚡</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <div>
+          <div class="eyebrow">Multi-week AI Scheduler</div>
+          <h3 style="margin:4px 0 0">Auto-Rotate All Weeks</h3>
+        </div>
+        <span class="pill" id="aiWeekBadge">WEEK 1 ACTIVE</span>
+      </div>
+      <p class="small muted" style="margin:8px 0 12px">Our algorithm rotates your weekly agendas across 4 distinct progressive cycles (Base Building, Speed &amp; Power, Skill Precision, and Peak Performance) so you never plateau.</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn secondary sm" data-action="set-week" data-week="1">Week 1: Foundation</button>
+        <button type="button" class="btn secondary sm" data-action="set-week" data-week="2">Week 2: Power &amp; Agility</button>
+        <button type="button" class="btn secondary sm" data-action="set-week" data-week="3">Week 3: Precision</button>
+        <button type="button" class="btn secondary sm" data-action="set-week" data-week="4">Week 4: Peak Game</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HISTORY VIEW ==================== -->
+  <section id="history" class="view">
+    <div class="eyebrow">Show up consistently</div>
+    <h2>Workout history</h2>
+    <div class="stats four">
+      <div class="stat"><div class="big" id="histTotal">0</div><label>LOGGED DAYS</label></div>
+      <div class="stat"><div class="big" id="histStreak">0</div><label>CURRENT STREAK</label></div>
+      <div class="stat"><div class="big" id="histBest">0</div><label>BEST STREAK</label></div>
+      <div class="stat"><div class="big" id="histAvgRating">—</div><label>AVG RATING</label></div>
+    </div>
+    <div class="panel">
+      <h3 style="margin:0 0 6px">Recent activity &amp; reflections</h3>
+      <div id="historyList" class="empty">Your completed days will appear here.</div>
+    </div>
+  </section>
+
+  <!-- ==================== GOALS VIEW ==================== -->
+  <section id="goals" class="view">
+    <div class="eyebrow">Keep your targets visible</div>
+    <h2>Personal goals</h2>
+    <div class="panel">
+      <h3>Add a goal</h3>
+      <div class="row">
+        <input id="goalInput" type="text" maxlength="90" placeholder="e.g. Improve first three strides">
+        <button type="button" class="btn" data-action="add-goal">Add</button>
+      </div>
+      <p class="small muted" style="margin:8px 0 0">Choose process goals you can control, not body or weight targets.</p>
+    </div>
+    <div class="panel">
+      <div class="row">
+        <h3 style="margin:0">My goals</h3>
+        <span class="pill" id="goalCount">0 ACTIVE</span>
+      </div>
+      <div id="goalList" class="empty">Add a goal to get started.</div>
+    </div>
+  </section>
+
+  <footer>HOCKEY DEVELOPMENT · ROTATING AGENDAS &amp; AI ENGINE</footer>
+</div>
+
+<nav aria-label="Primary Navigation">
+  <div class="navinner">
+    <button type="button" class="navbtn active" data-action="nav" data-view="dashboard"><span>⌂</span>Today</button>
+    <button type="button" class="navbtn" data-action="nav" data-view="plan"><span>▤</span>Plan</button>
+    <button type="button" class="navbtn" data-action="nav" data-view="aigen"><span>⚡</span>AI Gen</button>
+    <button type="button" class="navbtn" data-action="nav" data-view="history"><span>◷</span>History</button>
+    <button type="button" class="navbtn" data-action="nav" data-view="goals"><span>◎</span>Goals</button>
+  </div>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  /* 4-WEEK ROTATING SCHEDULE SYSTEM WITH UNIQUE DAILY AGENDAS & CORRESPONDING EXERCISES */
+  const SCHEDULE_WEEKS = {
+    1: [
+      {
+        name: "Monday",
+        title: "Team workout – upper body (Foundation Week 1)",
+        tag: "TEAM",
+        desc: "Coached team upper-body session focusing on pulling strength and stable scapular mechanics.",
+        agenda: "Agenda: Focus on stable scapular retraction during pulls; prioritize 2s negative descent on all bench/push movements.",
+        tasks: [
+          ["Barbell / Dumbbell Bench Press", "Press weight with controlled 2-second negative descent and explosive lockout. Keep feet flat.", "3 sets × 8–10 reps · 90s rest"],
+          ["Bent-Over Barbell or Cable Row", "Keep back flat at 45 degrees, pull elbows tightly past hips, and squeeze shoulder blades.", "3 sets × 8–12 reps · 60s rest"],
+          ["Overhead Shoulder Press", "Brace core tight and press dumbbells overhead in a clean vertical path without arching lower back.", "2–3 sets × 10 reps · 60s rest"]
+        ],
+        guides: [
+          ["Barbell Bench Press", "3 sets × 8–10 reps", "Lie flat on bench, grip bar slightly wider than shoulder width. Lower bar with 2-second negative descent to mid-chest, then press explosively upward."],
+          ["Bent-Over Row", "3 sets × 8–12 reps", "Hinge forward at hips with flat back at 45 degrees. Pull bar toward lower ribcage, squeezing shoulder blades together at the top."],
+          ["Overhead Shoulder Press", "2–3 sets × 10 reps", "Stand tall with braced core. Press dumbbells from shoulder height straight overhead without arching lower back."]
+        ]
+      },
+      {
+        name: "Tuesday",
+        title: "Team workout – lower body (Foundation Week 1)",
+        tag: "TEAM",
+        desc: "Coached team lower-body session emphasizing unilateral leg drive and knee tracking.",
+        agenda: "Agenda: Emphasize deep hip flexion, neutral spine, and full knee tracking over second toe on all lower body squats.",
+        tasks: [
+          ["Goblet or Barbell Back Squat", "Sit hips back and down with feet shoulder-width. Keep whole foot grounded and knees tracking over toes.", "3 sets × 8–10 reps · 90s rest"],
+          ["Walking / Reverse Lunges", "Step back into a stable lunge, lowering back knee gently, then drive through front heel to stand.", "2–3 sets × 8 reps/leg · 60s rest"],
+          ["Barbell or Dumbbell Glute Bridge", "Lie on back with knees bent, tighten middle, and lift hips until shoulders, hips, and knees align.", "3 sets × 10–12 reps · 60s rest"]
+        ],
+        guides: [
+          ["Back or Goblet Squat", "3 sets × 8–10 reps", "Keep chest proud and sit hips back and down. Ensure entire foot stays flat on the floor with knees tracking over toes."],
+          ["Reverse Lunge", "2–3 sets × 8 reps/leg", "Step backward smoothly, lower back knee gently toward floor, and push through front heel to return to standing."],
+          ["Glute Bridge", "3 sets × 10–12 reps", "Lie on back, bend knees, and drive hips upward by squeezing glutes until hips align with shoulders and knees."]
+        ]
+      },
+      {
+        name: "Wednesday",
+        title: "Recovery + mobility (Foundation Week 1)",
+        tag: "RECOVERY",
+        desc: "Active recovery and joint mobility to prepare hips, ankles, and spine for skating depth.",
+        agenda: "Agenda: Dedicate 3 minutes specifically to ankle dorsiflexion and deep hip flexor opening stretches for skating stride depth.",
+        tasks: [
+          ["Easy Aerobic Flush", "Comfortable walking or easy stationary spin to stimulate blood flow and clear metabolic waste.", "10–15 min light movement"],
+          ["Ankle Dorsiflexion Wall Stretch", "Drive knee toward wall past toes without lifting heel to maintain deep ankle flexion.", "2 rounds × 10 reps/side"],
+          ["90/90 Hip Internal/External Rotation", "Seated on floor, smoothly transition knees side to side to open hip capsules.", "2 rounds × 6 reps/side"]
+        ],
+        guides: [
+          ["Aerobic Flush", "10–15 min", "Keep heart rate low and conversational to stimulate blood flow and speed up recovery."],
+          ["Ankle Wall Stretch", "2 rounds × 10 reps/side", "Drive knee forward over toes toward wall while keeping heel flat on the ground."],
+          ["90/90 Hip Rotation", "2 rounds × 6 reps/side", "Seated with legs at 90-degree angles, smoothly windshield-wiper knees side to side."]
+        ]
+      },
+      {
+        name: "Thursday",
+        title: "Speed + agility (Foundation Week 1)",
+        tag: "SPEED",
+        desc: "Explosive first-step acceleration and lateral agility for rapid changes of direction on ice.",
+        agenda: "Agenda: Focus entirely on explosive first 3 strides from a low hockey crouch position with 90s full rest between sprints.",
+        tasks: [
+          ["Dynamic High Knee & Skip Warm-up", "Gradually raise heart rate and prime calves, hamstrings, and hip flexors.", "5–8 min movement prep"],
+          ["Short 5–10 Yard Accelerations", "Explosive first three strides from an athletic hockey stance; stop before form drops.", "4–5 reps × 5–10 yds · 90s rest"],
+          ["Lateral Skater Shuffles", "Stay low in hockey stance and stick quiet, balanced landings side to side.", "3 sets × 15–20s · 45s rest"]
+        ],
+        guides: [
+          ["Dynamic Warm-Up", "5–8 minutes", "Gradually raise body temperature and dynamically stretch active muscle groups before sprinting."],
+          ["Short Accelerations", "4–5 reps × 5–10 yds", "Drive hard from athletic stance over short distances with 90s complete rest between reps."],
+          ["Lateral Skater Shuffles", "3 sets × 15–20s", "Maintain low hockey posture with quiet, stable landings on each side change."]
+        ]
+      },
+      {
+        name: "Friday",
+        title: "Core + stability (Foundation Week 1)",
+        tag: "STABILITY",
+        desc: "Deep core stabilization and anti-rotation to protect the lower back and absorb body checks.",
+        agenda: "Agenda: Engage deep transverse abdominis by pressing lower back flat to floor on dead bugs; zero spinal twisting.",
+        tasks: [
+          ["Dead Bugs", "Slow and controlled; keep lower back steady and pressed flat against the floor.", "3 sets × 8 reps/side · 45s rest"],
+          ["Bird Dogs", "On hands and knees, reach opposite arm and leg long while keeping hips completely level.", "3 sets × 8 reps/side · 45s rest"],
+          ["Forearm Side Planks", "Support on forearm and side of foot or bent knees; maintain straight line and steady breathing.", "2 sets × 20s/side · 30s rest"]
+        ],
+        guides: [
+          ["Dead Bugs", "3 sets × 8 reps/side", "Press lower back completely flat into the floor while slowly lowering opposite arm and leg."],
+          ["Bird Dogs", "3 sets × 8 reps/side", "Keep hips square to floor while extending opposite arm and leg long in a straight line."],
+          ["Side Plank", "2 sets × 20s/side", "Maintain straight body alignment supported on forearm and outer foot or bent knees."]
+        ]
+      },
+      {
+        name: "Saturday",
+        title: "Hockey / game day (Foundation Week 1)",
+        tag: "HOCKEY",
+        desc: "Live game or team practice session. Focus on quick release shooting and battle execution.",
+        agenda: "Agenda: 15-minute dynamic stickhandle in pre-game warmup; focus on quick release on all warm-up shots.",
+        tasks: [
+          ["Team Game / Ice Practice", "Your game or practice is today's main training—execute with full competitive effort.", "Full ice session · Main training"],
+          ["Pre & Post-Game Hydration", "Drink water and electrolytes steadily before and after ice time.", "16–24 oz water + balanced meals"],
+          ["Post-Ice Light Cool-Down", "5-minute easy walking and light static stretching to calm heart rate.", "5 min easy walk & stretch"]
+        ],
+        guides: [
+          ["Ice Session / Game", "Full Session", "Execute game plan with high competitive intensity and clean stick mechanics."],
+          ["Hydration Protocol", "All Day", "Steady intake of water and electrolytes before and after competition."],
+          ["Cool-Down", "5 minutes", "Easy walking and gentle stretching to normalize heart rate."]
+        ]
+      },
+      {
+        name: "Sunday",
+        title: "Full recovery (Foundation Week 1)",
+        tag: "REST",
+        desc: "Complete rest day to allow muscle tissue adaptation, glycogen replenishment, and mental reset.",
+        agenda: "Agenda: Complete mental reset; organize hockey equipment, tape sticks, and review personal season goals.",
+        tasks: [
+          ["Complete Physical Rest", "Zero structured workouts required—rest is when your body adapts and grows stronger.", "0 structured workouts"],
+          ["Weekly Gear & Stick Prep", "Inspect skates, check stick tape, and pack hockey bag for the week ahead.", "Gear check & bag pack"],
+          ["Sleep & Nutrition Reset", "Eat nourishing meals and aim for a full night of restorative sleep.", "8–10 hrs sleep target"]
+        ],
+        guides: [
+          ["Complete Rest", "0 Workouts", "Allow your nervous system and muscles to fully recover and adapt."],
+          ["Gear Maintenance", "15 minutes", "Inspect skates, tape sticks, and organize equipment for the upcoming week."],
+          ["Sleep & Nutrition", "8–10 hours", "Prioritize nutritious whole foods and high-quality restorative sleep."]
+        ]
+      }
+    ],
+    2: [
+      {
+        name: "Monday",
+        title: "Team workout – upper body (Power Focus Week 2)",
+        tag: "TEAM",
+        desc: "Coached team upper body session with emphasis on explosive pulling power for board battles.",
+        agenda: "Agenda: Focus on explosive concentric pulling speed off the chest/floor; maintain rigid core tension.",
+        tasks: [
+          ["Explosive Barbell Bench / Push-ups", "Concentric explosive press with 1-second pause on chest.", "3 sets × 6–8 reps · 90s rest"],
+          ["Pendlay or Heavy Barbell Rows", "Explosive pull from dead stop on floor to lower chest.", "3 sets × 6–8 reps · 90s rest"],
+          ["Dumbbell Hammer Curls", "Build forearm and elbow strength for stick control and battling.", "2 sets × 10 reps · 45s rest"]
+        ],
+        guides: [
+          ["Explosive Bench Press", "3 sets × 6–8 reps", "Lower bar under control, pause 1 second on chest, and press up with maximum explosive velocity."],
+          ["Pendlay Row", "3 sets × 6–8 reps", "Pull bar explosively from a dead stop on the floor to lower chest with strict form."],
+          ["Hammer Curls", "2 sets × 10 reps", "Hold dumbbells with palms facing each other and curl toward shoulders to strengthen forearms."]
+        ]
+      },
+      {
+        name: "Tuesday",
+        title: "Team workout – lower body (Stride Force Week 2)",
+        tag: "TEAM",
+        desc: "Coached team lower body session focusing on unilateral leg drive and single-leg stability.",
+        agenda: "Agenda: Drive through heel and midfoot on all single-leg variations to simulate powerful skating stride push-off.",
+        tasks: [
+          ["Bulgarian Split Squats", "Rear foot elevated on bench; descend slowly and drive straight up.", "3 sets × 6–8 reps/leg · 90s rest"],
+          ["Trap Bar Deadlifts", "Hinge at hips with neutral spine and drive floor away explosively.", "3 sets × 5 reps · 90s rest"],
+          ["Single-Leg Calf Raises", "Full ankle range of motion to strengthen push-off power.", "3 sets × 12 reps/leg · 45s rest"]
+        ],
+        guides: [
+          ["Bulgarian Split Squat", "3 sets × 6–8 reps/leg", "Rest rear foot on bench, lower hips straight down, and drive upward through front heel."],
+          ["Trap Bar Deadlift", "3 sets × 5 reps", "Step inside trap bar, keep chest tall, hinge hips, and drive floor away with powerful leg extension."],
+          ["Single-Leg Calf Raise", "3 sets × 12 reps/leg", "Perform full plantarflexion on one leg to build ankle strength for explosive stride push-off."]
+        ]
+      },
+      {
+        name: "Wednesday",
+        title: "Mobility & rotational flow (Week 2)",
+        tag: "RECOVERY",
+        desc: "Thoracic spine and hip rotational mobility to enhance stickhandling reach and shooting torque.",
+        agenda: "Agenda: Perform open-book thoracic rotations slowly, holding end-range for 3 seconds per side.",
+        tasks: [
+          ["Thoracic Spine Open Books", "Open upper back while keeping knees stacked on floor.", "2 sets × 8 reps/side"],
+          ["Cossack Squats (Bodyweight)", "Side-to-side deep lateral lunges to open groin and adductors.", "2 sets × 6 reps/side"],
+          ["Child's Pose Deep Breathing", "Extended reach forward with slow diaphragmatic breaths.", "2 mins deep relaxation"]
+        ],
+        guides: [
+          ["Thoracic Open Books", "2 sets × 8 reps/side", "Rotate upper back open while keeping knees pinned together on the floor."],
+          ["Cossack Squats", "2 sets × 6 reps/side", "Shift weight laterally into a deep side lunge to stretch groin and adductor muscles."],
+          ["Child's Pose Breathing", "2 minutes", "Reach arms forward and breathe deeply into your lower back and lats."]
+        ]
+      },
+      {
+        name: "Thursday",
+        title: "Explosive acceleration & plyometrics (Week 2)",
+        tag: "SPEED",
+        desc: "Plyometric agility day geared toward quick multi-directional transitions on ice.",
+        agenda: "Agenda: Focus on minimal ground contact time on all bounds and explosive lateral skater jumps.",
+        tasks: [
+          ["Line Hops (Forward & Lateral)", "Fast, light foot contacts over line or agility marker.", "3 sets × 30 seconds"],
+          ["Broad Jumps with Stickland", "Maximal forward distance with soft, quiet, absorbing landing.", "3 sets × 5 reps · 90s rest"],
+          ["Resisted or Max-Effort Sprints", "Short 10-yard explosive acceleration bursts.", "4 reps × 10 yds · 75s rest"]
+        ],
+        guides: [
+          ["Line Hops", "3 sets × 30s", "Quick, bouncy foot contacts over a line or agility marker with minimal ground time."],
+          ["Broad Jumps", "3 sets × 5 reps", "Jump maximum distance forward and absorb landing softly with bent knees."],
+          ["Max-Effort Sprints", "4 reps × 10 yds", "Explode out of hockey stance for 10 yards with full 75s recovery between efforts."]
+        ]
+      },
+      {
+        name: "Friday",
+        title: "Rotational core & anti-rotation (Week 2)",
+        tag: "STABILITY",
+        desc: "Core strength focused on resisting checks and generating maximum rotational torque for shooting.",
+        agenda: "Agenda: Pallof press holds with 3-second isometric pause at full extension.",
+        tasks: [
+          ["Pallof Press / Cable Hold", "Resist twisting forces with stable core and braced glutes.", "3 sets × 8 reps/side"],
+          ["Plank Shoulder Taps", "Keep hips completely square to floor without swaying.", "3 sets × 10 taps/side"],
+          ["Russian Twists (Controlled)", "Slow rotational movement with light medicine ball or bodyweight.", "2 sets × 10 reps/side"]
+        ],
+        guides: [
+          ["Pallof Press", "3 sets × 8 reps/side", "Press cable or band straight out from chest and hold for 3 seconds, resisting rotation."],
+          ["Plank Shoulder Taps", "3 sets × 10/side", "Hold strict front plank while alternately tapping opposite shoulders without hip sway."],
+          ["Russian Twists", "2 sets × 10/side", "Rotate torso smoothly from side to side with controlled tempo."]
+        ]
+      },
+      {
+        name: "Saturday",
+        title: "Game day – high intensity execution (Week 2)",
+        tag: "HOCKEY",
+        desc: "Execute competitive game plan with intense focus on battles along the boards.",
+        agenda: "Agenda: Prioritize low center of gravity during puck protection and corner battles.",
+        tasks: [
+          ["Competitive Game / Scrimmage", "Full team game simulation with maximum compete level.", "Full ice session"],
+          ["Post-Game Cool-Down Flush", "Light stationary bike or walking to clear metabolic waste.", "10 min easy flush"],
+          ["Electrolyte Rehydration", "Replenish water and electrolytes immediately after ice time.", "16–24 oz fluids"]
+        ],
+        guides: [
+          ["Game Execution", "Full Session", "Battle hard on walls and maintain low center of gravity during puck protection."],
+          ["Cool-Down Flush", "10 minutes", "Easy stationary cycling or walking to clear metabolic byproducts."],
+          ["Rehydration", "Immediate", "Replenish lost fluids and electrolytes right after game finish."]
+        ]
+      },
+      {
+        name: "Sunday",
+        title: "Active recovery & mental reset (Week 2)",
+        tag: "REST",
+        desc: "Total physical rest with light outdoor walk and mental preparation for the upcoming week.",
+        agenda: "Agenda: Zero heavy exertion; spend 15 minutes reviewing stick curves, tape job, and gear maintenance.",
+        tasks: [
+          ["Active Leisure Walk", "Easy outdoor walk to maintain blood flow and joint health.", "20 min casual walk"],
+          ["Equipment & Skate Inspection", "Check blade edges, rivets, and stick tape.", "Gear maintenance"],
+          ["Early Sleep Schedule", "Target 9 hours of quality sleep to kickstart the week.", "9 hours sleep target"]
+        ],
+        guides: [
+          ["Leisure Walk", "20 minutes", "Relaxed outdoor walk for mental well-being and active recovery."],
+          ["Gear Check", "15 minutes", "Inspect skate blades, rivets, and stick tape."],
+          ["Sleep Schedule", "9 hours", "Aim for an early bedtime and 9 hours of restorative sleep."]
+        ]
+      }
+    ],
+    3: [
+      {
+        name: "Monday",
+        title: "Team workout – upper body (Endurance Week 3)",
+        tag: "TEAM",
+        desc: "Coached team session focusing on muscular endurance and repeatable upper-body work.",
+        agenda: "Agenda: Focus on smooth pacing across all sets without sacrificing lockout control.",
+        tasks: [
+          ["Incline Dumbbell Press", "Press dumbbells on incline bench with controlled cadence.", "3 sets × 10–12 reps · 60s rest"],
+          ["Seated Cable Rows", "Pull handle to lower ribs with tall posture and proud chest.", "3 sets × 10–12 reps · 60s rest"],
+          ["Dumbbell Lateral Raises", "Strict lateral raises for shoulder stability and posture.", "2–3 sets × 12 reps · 45s rest"]
+        ],
+        guides: [
+          ["Incline Dumbbell Press", "3 sets × 10–12 reps", "Press dumbbells on an incline bench with smooth, controlled cadence and full range of motion."],
+          ["Seated Cable Row", "3 sets × 10–12 reps", "Maintain proud chest and upright posture while pulling handle to lower ribs."],
+          ["Lateral Raises", "2–3 sets × 12 reps", "Raise dumbbells out to sides with slight elbow bend to target shoulder stability."]
+        ]
+      },
+      {
+        name: "Tuesday",
+        title: "Team workout – lower body (Stamina Week 3)",
+        tag: "TEAM",
+        desc: "Coached lower body session emphasizing stable stance endurance during shifts.",
+        agenda: "Agenda: Keep chest tall and heels planted during all squat and lunge variants.",
+        tasks: [
+          ["Goblet Squats (Higher Reps)", "Hold dumbbell at chest, squat deep with upright torso.", "3 sets × 12–15 reps · 60s rest"],
+          ["Dumbbell Romanian Deadlifts", "Hinge at hips with slight knee bend to stretch hamstrings.", "3 sets × 10–12 reps · 60s rest"],
+          ["Bodyweight Walking Lunges", "Continuous controlled steps focusing on balance.", "2 sets × 10 reps/leg · 45s rest"]
+        ],
+        guides: [
+          ["Goblet Squats (High Reps)", "3 sets × 12–15 reps", "Hold weight at chest, squat smoothly with upright torso to build leg stamina."],
+          ["Romanian Deadlifts", "3 sets × 10–12 reps", "Hinge hips backward with slight knee bend to load hamstrings and glutes."],
+          ["Walking Lunges", "2 sets × 10 reps/leg", "Continuous controlled forward steps focusing on knee tracking and balance."]
+        ]
+      },
+      {
+        name: "Wednesday",
+        title: "Deep mobility & joint longevity (Week 3)",
+        tag: "RECOVERY",
+        desc: "Ankle, hip, and spine mobility routine designed to prevent groin and hip flexor strains.",
+        agenda: "Agenda: Hold butterfly stretch and pigeon pose for 45 seconds each with deep diaphragmatic breathing.",
+        tasks: [
+          ["Pigeon Pose Hold", "Open glutes and deep hip rotators gently on floor.", "2 sets × 45s/side"],
+          ["Ankle Wall Mobilization", "Drive knee over toe without heel lifting off floor.", "2 sets × 10 reps/side"],
+          ["Prone Cobra Stretch", "Lift chest gently off floor to counter forward posture.", "2 sets × 30s holds"]
+        ],
+        guides: [
+          ["Pigeon Pose", "2 sets × 45s/side", "Open glutes and deep hip rotators while breathing deeply into the stretch."],
+          ["Ankle Mobilization", "2 sets × 10 reps/side", "Drive knee over toes toward wall without lifting heel."],
+          ["Prone Cobra", "2 sets × 30s holds", "Lift chest off floor and squeeze shoulder blades to counteract forward posture."]
+        ]
+      },
+      {
+        name: "Thursday",
+        title: "Agility & edge transition speed (Week 3)",
+        tag: "SPEED",
+        desc: "Footwork ladder drills and rapid change-of-direction movement patterns.",
+        agenda: "Agenda: Quick, light foot contacts; imagine transitioning across blue lines rapidly.",
+        tasks: [
+          ["Agility Ladder / Quick Feet", "In-and-out fast footwork drills on floor or turf.", "3 sets × 30 seconds"],
+          ["Lateral Skater Jumps with Stick", "Lateral bounds holding stick in hands simulating defensive gap control.", "3 sets × 8 reps/side"],
+          ["Forward-to-Back Sprints", "Short 5-yard bursts with rapid deceleration.", "4 reps · 60s rest"]
+        ],
+        guides: [
+          ["Agility Ladder", "3 sets × 30s", "Quick, light footwork drills emphasizing high turnover and coordination."],
+          ["Lateral Skater Jumps", "3 sets × 8 reps/side", "Bound sideways holding stick to simulate defensive gap control and agility."],
+          ["Forward-to-Back Sprints", "4 reps", "Short 5-yard bursts with rapid deceleration and clean footwork."]
+        ]
+      },
+      {
+        name: "Friday",
+        title: "Core endurance & stability (Week 3)",
+        tag: "STABILITY",
+        desc: "Core strength routine focused on maintaining posture under fatigue.",
+        agenda: "Agenda: Plank variations with 45-second sustained holds and hollow body rocks.",
+        tasks: [
+          ["Hollow Body Hold & Rocks", "Keep lower back sealed to floor with shoulders elevated.", "3 sets × 30s"],
+          ["Side Plank Hip Dips", "Controlled hip lowers and raises from forearm side plank.", "2 sets × 10 reps/side"],
+          ["Bird Dog Holds", "Extend opposite arm and leg, hold 3 seconds per rep.", "2 sets × 8 reps/side"]
+        ],
+        guides: [
+          ["Hollow Body Hold", "3 sets × 30s", "Seal lower back completely to floor while holding arms and legs extended."],
+          ["Side Plank Hip Dips", "2 sets × 10 reps/side", "Lower and raise hips from forearm side plank with strict control."],
+          ["Bird Dog Holds", "2 sets × 8 reps/side", "Extend limbs and hold for 3 seconds per repetition with level hips."]
+        ]
+      },
+      {
+        name: "Saturday",
+        title: "Game day – execution & puck poise (Week 3)",
+        tag: "HOCKEY",
+        desc: "Game day focus on poise with the puck under pressure and smart positioning.",
+        agenda: "Agenda: Keep feet moving through every turn; communicate loudly on the ice.",
+        tasks: [
+          ["Team Game / Practice Session", "Execute team tactical plan with full competitive focus.", "Full ice session"],
+          ["Hydration & Fueling Strategy", "Consistent fluid intake and easy carbs before game time.", "Water + electrolytes"],
+          ["Post-Game Stretch", "Light lower back and hamstring stretch before bed.", "5 min stretch"]
+        ],
+        guides: [
+          ["Team Game Session", "Full Session", "Execute tactical plan with poise and constant communication on the ice."],
+          ["Hydration Strategy", "Pre/Post Game", "Consistent fluid intake and easy carbohydrates before puck drop."],
+          ["Post-Game Stretch", "5 minutes", "Gentle hamstring and lower back stretching before rest."]
+        ]
+      },
+      {
+        name: "Sunday",
+        title: "Complete regeneration (Week 3)",
+        tag: "REST",
+        desc: "Full recovery day to let muscle fibers repair and glycogen stores replenish fully.",
+        agenda: "Agenda: Zero intense training; focus on hearty nutrition, sleep, and mental relaxation.",
+        tasks: [
+          ["Complete Physical Rest", "Full rest day for optimal muscle and nervous system repair.", "0 workouts"],
+          ["Nutrient-Dense Nutrition", "Eat protein-rich meals and healthy fats.", "Balanced recovery meals"],
+          ["Restorative Sleep Target", "Aim for 9+ hours of deep, uninterrupted sleep.", "9+ hours sleep"]
+        ],
+        guides: [
+          ["Complete Rest", "0 Workouts", "Full rest day to allow muscle fibers and nervous system to regenerate."],
+          ["Nutrition", "All Day", "Focus on protein-rich whole foods and clean hydration."],
+          ["Sleep Target", "9+ hours", "Prioritize deep, uninterrupted sleep for optimal regeneration."]
+        ]
+      }
+    ],
+    4: [
+      {
+        name: "Monday",
+        title: "Team workout – peak upper body (Week 4)",
+        tag: "TEAM",
+        desc: "Coached team upper body session geared toward peak strength and power output.",
+        agenda: "Agenda: Explode upward on concentric phase while maintaining absolute core bracing.",
+        tasks: [
+          ["Peak Barbell / Heavy Press", "Coached heavy pushing movement for maximum upper body strength.", "3 sets × 5–6 reps · 2 min rest"],
+          ["Heavy Barbell or T-Bar Rows", "Heavy pulling with strict form and powerful contraction.", "3 sets × 5–6 reps · 2 min rest"],
+          ["Overhead Dumbbell Press", "Strict vertical press with heavy working weight.", "2–3 sets × 6 reps · 90s rest"]
+        ],
+        guides: [
+          ["Heavy Barbell Press", "3 sets × 5–6 reps", "Coached heavy pressing movement for peak upper body strength and force production."],
+          ["Heavy Barbell Rows", "3 sets × 5–6 reps", "Heavy pulling with strict form and powerful contraction to upper abdomen."],
+          ["Overhead Press", "2–3 sets × 6 reps", "Strict vertical press with challenging working weight and braced core."]
+        ]
+      },
+      {
+        name: "Tuesday",
+        title: "Team workout – peak lower body (Week 4)",
+        tag: "TEAM",
+        desc: "Coached team lower body session focusing on peak force production and explosive leg drive.",
+        agenda: "Agenda: Push floor away with maximal force on every rep; maintain proud chest.",
+        tasks: [
+          ["Coached Heavy Back or Front Squat", "Low rep heavy squat under coach supervision.", "3 sets × 5 reps · 2 min rest"],
+          ["Heavy Romanian Deadlifts", "Maximal hamstring and glute loading with flat back.", "3 sets × 6 reps · 90s rest"],
+          ["Explosive Box Jumps", "Land softly and step down; maximum vertical power.", "3 sets × 3 reps · 90s rest"]
+        ],
+        guides: [
+          ["Heavy Back / Front Squat", "3 sets × 5 reps", "Challenging low-rep squat under coach supervision for maximum leg power."],
+          ["Heavy Romanian Deadlift", "3 sets × 6 reps", "Maximal hamstring and glute loading with flat back and proud chest."],
+          ["Box Jumps", "3 sets × 3 reps", "Maximum vertical power; land softly in athletic squat and step down safely."]
+        ]
+      },
+      {
+        name: "Wednesday",
+        title: "Peak mobility & dynamic flow (Week 4)",
+        tag: "RECOVERY",
+        desc: "Advanced mobility flow to ensure optimal joint freedom and skating stride mechanics.",
+        agenda: "Agenda: World's greatest stretch sequence with deep rotational reach.",
+        tasks: [
+          ["World's Greatest Stretch", "Step forward into deep lunge with elbow to instep and twist upward.", "2 sets × 5 reps/side"],
+          ["Dynamic Leg Swings", "Forward/back and side-to-side leg swings to loosen hips.", "2 sets × 10 reps/side"],
+          ["Thoracic Foam Rolling", "Gently mobilize upper back stiffness.", "3 mins foam rolling"]
+        ],
+        guides: [
+          ["World's Greatest Stretch", "2 sets × 5 reps/side", "Deep lunge with elbow to instep followed by thoracic rotation toward ceiling."],
+          ["Dynamic Leg Swings", "2 sets × 10 reps/side", "Swings in multiple planes to loosen hip joints and hamstrings."],
+          ["Foam Rolling", "3 minutes", "Gently mobilize thoracic spine and soft tissues to relieve tension."]
+        ]
+      },
+      {
+        name: "Thursday",
+        title: "Peak speed & explosive power (Week 4)",
+        tag: "SPEED",
+        desc: "High-velocity acceleration and explosive jump training for maximum game speed.",
+        agenda: "Agenda: Full recovery between sprints (90s); treat every acceleration as max effort.",
+        tasks: [
+          ["Dynamic Agility Prep", "High-frequency footwork and nervous system priming.", "6 min warm-up"],
+          ["Max Effort 15-Yard Sprints", "Explosive acceleration from hockey stance.", "5 reps × 15 yds · 90s rest"],
+          ["Depth Drops to Explosive Jump", "Drop from 12-inch platform, absorb, and spring upward instantly.", "3 sets × 4 reps"]
+        ],
+        guides: [
+          ["Dynamic Agility Prep", "6 minutes", "High-frequency footwork and nervous system priming before explosive work."],
+          ["Max Effort Sprints", "5 reps × 15 yds", "Maximum velocity acceleration from hockey stance with full 90s rest."],
+          ["Depth Drops to Jump", "3 sets × 4 reps", "Drop from 12-inch box, instantly absorb landing, and spring upward with max power."]
+        ]
+      },
+      {
+        name: "Friday",
+        title: "Core armor & stability (Week 4)",
+        tag: "STABILITY",
+        desc: "Advanced core stability routine to protect spine and maximize transfer of power.",
+        agenda: "Agenda: Long-lever front plank with scapular protraction and braced glutes.",
+        tasks: [
+          ["Long-Lever Front Plank", "Extend elbows forward to increase core moment arm.", "3 sets × 30s holds"],
+          ["Pallof Press Heavy Holds", "Resist rotation with maximum tension and steady breathing.", "3 sets × 8 reps/side"],
+          ["Hollow Body Rocks", "Dynamic core rock maintaining sealed lower back.", "3 sets × 10 rocks"]
+        ],
+        guides: [
+          ["Long-Lever Plank", "3 sets × 30s", "Extend elbows forward to increase core moment arm and demand maximum bracing."],
+          ["Pallof Press Heavy", "3 sets × 8 reps/side", "Challenging cable or band holds resisting rotation with absolute tension."],
+          ["Hollow Body Rocks", "3 sets × 10 rocks", "Dynamic core rock while maintaining a completely sealed lower back."]
+        ]
+      },
+      {
+        name: "Saturday",
+        title: "Peak game day – dominance (Week 4)",
+        tag: "HOCKEY",
+        desc: "Execute at peak game-day readiness with high compete level and disciplined positioning.",
+        agenda: "Agenda: Win every battle on walls and in front of the net; keep stick on ice.",
+        tasks: [
+          ["Peak Game / Scrimmage", "High-intensity game execution with elite focus.", "Max effort ice time"],
+          ["Optimal Pre & Post Game Fuel", "Carbohydrate timing and electrolyte rehydration.", "Clean fuel + water"],
+          ["Post-Game Cool-Down", "Light stretching and relaxation.", "5 min stretch"]
+        ],
+        guides: [
+          ["Peak Game Execution", "Max Effort", "Win wall battles, protect the front of the net, and keep stick on the ice."],
+          ["Fueling Strategy", "Pre/Post Game", "Optimal carbohydrate timing and electrolyte rehydration for peak output."],
+          ["Post-Game Recovery", "5 minutes", "Light static stretching and relaxation."]
+        ]
+      },
+      {
+        name: "Sunday",
+        title: "Complete physical & mental reload (Week 4)",
+        tag: "REST",
+        desc: "Complete rest day to allow peak supercompensation and muscle tissue rebuilding.",
+        agenda: "Agenda: Total physical rest, excellent nutrition, and 9–10 hours of quality sleep.",
+        tasks: [
+          ["Complete Physical Rest", "Zero workouts; let your body adapt and supercompensate.", "0 workouts"],
+          ["Protein-Rich Nutrition", "High quality meals to rebuild muscle tissue.", "Optimal nutrition"],
+          ["Restorative Sleep", "9–10 hours of restorative sleep for peak recovery.", "9+ hours sleep"]
+        ],
+        guides: [
+          ["Supercompensation Rest", "0 Workouts", "Complete rest day to allow muscle tissue to rebuild and supercompensate."],
+          ["Nutrition", "All Day", "High-quality protein and nutrient-dense foods for recovery."],
+          ["Sleep", "9–10 hours", "Prioritize restorative sleep for peak physical and mental reload."]
+        ]
+      }
+    ]
+  };
+
+  const GUIDES = [
+    ["Squat", "2–3 sets × 8–10 reps", "Sit hips back and down with feet about shoulder-width. Keep whole foot grounded and knees tracking in line with toes. Use bodyweight unless your coach gives you a supervised progression."],
+    ["Reverse lunge", "2–3 sets × 8 reps/leg", "Step one foot back, lower only as far as comfortable, then push through the front foot to stand. Keep your torso steady."],
+    ["Glute bridge", "2–3 sets × 10–12 reps", "Lie on your back with knees bent. Tighten your middle and lift hips until shoulders, hips and knees line up. Don't over-arch your back."],
+    ["Dead bug", "2–3 sets × 8 reps/side", "Lie on your back with arms up and knees bent. Slowly lower opposite arm and leg while keeping your back comfortably steady."],
+    ["Bird dog", "2–3 sets × 8 reps/side", "On hands and knees, reach opposite arm and leg long. Keep hips level; move slowly rather than reaching high."],
+    ["Side plank", "2 sets × 15–20s/side", "Support yourself on your forearm and the side of your foot or bent knees. Keep your body in a straight line and breathe."],
+    ["Skater step / lateral movement", "2–3 sets × 15–20s", "Move side to side with soft knees and quiet, controlled landings. Start with step-and-stick before trying bigger jumps."],
+    ["Acceleration", "4–5 reps × 5–10 yds", "Start from an athletic stance and accelerate over a short distance. Rest 60–90s fully between efforts; quality matters more than exhaustion."]
+  ];
+
+  const DEFAULT_TEMPLATES = [
+    { title: "Shooting – wrist & snap shots", sets: "4 sets", reps: "25 pucks" },
+    { title: "Stickhandling – quick hands", sets: "3 sets", reps: "2 mins" },
+    { title: "Wall passing – forehand/backhand", sets: "3 sets", reps: "20 passes" }
+  ];
+
+  const STAR_META = [
+    { val: 1, desc: "Tough" },
+    { val: 2, desc: "Okay" },
+    { val: 3, desc: "Solid" },
+    { val: 4, desc: "Strong" },
+    { val: 5, desc: "Dialed" }
+  ];
+
+  // Safe Storage Helpers
+  function readStorage(key, fallback) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      if (raw === null || raw === undefined) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed !== null && parsed !== undefined ? parsed : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function writeStorage(key, value) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) {
+      // Ignore quota/private mode errors safely
+    }
+  }
+
+  function normalizeLog(raw) {
+    if (!raw || typeof raw !== "object") {
+      return {
+        done: false,
+        checks: [],
+        customTasks: [],
+        actualWork: "",
+        rating: 0,
+        comment: "",
+        loggedAt: null
+      };
+    }
+    const safeChecks = Array.isArray(raw.checks)
+      ? raw.checks.filter(n => typeof n === "number" && Number.isFinite(n))
+      : [];
+    const safeCustom = Array.isArray(raw.customTasks)
+      ? raw.customTasks
+          .filter(item => item && typeof item === "object" && typeof item.title === "string")
+          .map(item => ({
+            title: String(item.title),
+            sets: typeof item.sets === "string" ? item.sets : "",
+            reps: typeof item.reps === "string" ? item.reps : "",
+            note: typeof item.note === "string" ? item.note : "",
+            done: Boolean(item.done)
+          }))
+      : [];
+    const ratingNum = Number(raw.rating);
+    return {
+      done: Boolean(raw.done),
+      checks: safeChecks,
+      customTasks: safeCustom,
+      actualWork: typeof raw.actualWork === "string" ? raw.actualWork : "",
+      rating: ratingNum >= 1 && ratingNum <= 5 ? Math.round(ratingNum) : 0,
+      comment: typeof raw.comment === "string" ? raw.comment : "",
+      loggedAt: typeof raw.loggedAt === "string" ? raw.loggedAt : null
+    };
+  }
+
+  function loadInitialLogs() {
+    const rawLogs = readStorage("hd_logs", {});
+    const clean = {};
+    if (rawLogs && typeof rawLogs === "object" && !Array.isArray(rawLogs)) {
+      Object.keys(rawLogs).forEach(k => {
+        clean[k] = normalizeLog(rawLogs[k]);
+      });
+    }
+    return clean;
+  }
+
+  function loadInitialGoals() {
+    const rawGoals = readStorage("hd_goals", []);
+    if (!Array.isArray(rawGoals)) return [];
+    return rawGoals
+      .filter(g => g && typeof g === "object" && typeof g.text === "string")
+      .map(g => ({ text: String(g.text), done: Boolean(g.done) }));
+  }
+
+  function loadInitialTemplates() {
+    const rawTpl = readStorage("hd_templates", null);
+    if (!Array.isArray(rawTpl)) return DEFAULT_TEMPLATES.map(t => ({ ...t }));
+    return rawTpl
+      .filter(t => t && typeof t === "object" && typeof t.title === "string")
+      .map(t => ({
+        title: String(t.title),
+        sets: typeof t.sets === "string" ? t.sets : "",
+        reps: typeof t.reps === "string" ? t.reps : ""
+      }));
+  }
+
+  function loadCurrentWeek() {
+    const w = Number(readStorage("hd_current_week", 1));
+    return (w >= 1 && w <= 4) ? w : 1;
+  }
+
+  // Application State - Automatically sync selectedDay to the phone's live system date
+  const state = {
+    view: "dashboard",
+    currentWeek: loadCurrentWeek(),
+    selectedDay: (new Date().getDay() + 6) % 7,
+    logs: loadInitialLogs(),
+    goals: loadInitialGoals(),
+    templates: loadInitialTemplates()
+  };
+
+  function persistAll() {
+    writeStorage("hd_logs", state.logs);
+    writeStorage("hd_goals", state.goals);
+    writeStorage("hd_templates", state.templates);
+    writeStorage("hd_current_week", state.currentWeek);
+  }
+
+  // Date & Schedule Helpers
+  const $ = id => document.getElementById(id);
+
+  function dateKey(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function todayKey() {
+    return dateKey(new Date());
+  }
+
+  function dayIndex(d = new Date()) {
+    return (d.getDay() + 6) % 7;
+  }
+
+  function mondayOf(d) {
+    const x = new Date(d);
+    x.setHours(0, 0, 0, 0);
+    x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+    return x;
+  }
+
+  function keyForIndex(i) {
+    const m = mondayOf(new Date());
+    m.setDate(m.getDate() + i);
+    return dateKey(m);
+  }
+
+  function scheduleForWeekAndDay(weekNum, dIndex) {
+    const wList = SCHEDULE_WEEKS[weekNum] || SCHEDULE_WEEKS[1];
+    return wList[dIndex] || wList[0];
+  }
+
+  function scheduleForKey(k) {
+    const parts = k.split("-");
+    const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 12, 0, 0);
+    const dIndex = dayIndex(d);
+    const weekNum = state.currentWeek;
+    return scheduleForWeekAndDay(weekNum, dIndex);
+  }
+
+  function getLog(k) {
+    if (!state.logs[k]) {
+      state.logs[k] = normalizeLog(null);
+    }
+    return state.logs[k];
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, ch => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[ch]));
+  }
+
+  function formatSetsReps(sets, reps) {
+    const s = (sets || "").trim();
+    const r = (reps || "").trim();
+    if (s && r) return `${s} × ${r}`;
+    return s || r || "";
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+  }
+
+  // Core Mutations
+  function recalcCompletion(k) {
+    const sched = scheduleForKey(k);
+    const log = getLog(k);
+    const allBuiltInDone = sched.tasks.every((_, idx) => log.checks.includes(idx));
+    const allCustomDone = log.customTasks.every(ct => ct.done);
+    log.done = allBuiltInDone && allCustomDone;
+    if (log.done && !log.loggedAt) {
+      log.loggedAt = new Date().toISOString();
+    }
+  }
+
+  function toggleBuiltInTask(k, idx, checked) {
+    const log = getLog(k);
+    if (checked) {
+      if (!log.checks.includes(idx)) log.checks.push(idx);
+    } else {
+      log.checks = log.checks.filter(i => i !== idx);
+    }
+    recalcCompletion(k);
+    persistAll();
+    render();
+  }
+
+  function toggleCustomTask(k, idx, checked) {
+    const log = getLog(k);
+    if (log.customTasks[idx]) {
+      log.customTasks[idx].done = checked;
+      recalcCompletion(k);
+      persistAll();
+      render();
+    }
+  }
+
+  function removeCustomTask(k, idx) {
+    const log = getLog(k);
+    if (idx >= 0 && idx < log.customTasks.length) {
+      log.customTasks.splice(idx, 1);
+      recalcCompletion(k);
+      persistAll();
+      render();
+      showToast("Removed workout");
+    }
+  }
+
+  function addCustomWorkoutFromContext(context) {
+    const k = context === "today" ? todayKey() : keyForIndex(state.selectedDay);
+    const prefix = context === "today" ? "todayCustom" : "planCustom";
+    const titleEl = $(prefix + "Title");
+    const setsEl = $(prefix + "Sets");
+    const repsEl = $(prefix + "Reps");
+    const noteEl = $(prefix + "Note");
+
+    const title = titleEl.value.trim();
+    if (!title) {
+      titleEl.focus();
+      showToast("Enter a workout name first");
+      return;
+    }
+
+    const log = getLog(k);
+    log.customTasks.push({
+      title,
+      sets: setsEl.value.trim(),
+      reps: repsEl.value.trim(),
+      note: noteEl.value.trim(),
+      done: false
+    });
+    recalcCompletion(k);
+
+    titleEl.value = "";
+    setsEl.value = "";
+    repsEl.value = "";
+    noteEl.value = "";
+
+    persistAll();
+    render();
+    showToast("Workout added!");
+  }
+
+  function addTemplateToKey(k, tplIdx) {
+    const tpl = state.templates[tplIdx];
+    if (!tpl) return;
+    const log = getLog(k);
+    log.customTasks.push({
+      title: tpl.title,
+      sets: tpl.sets || "",
+      reps: tpl.reps || "",
+      note: "From template library",
+      done: false
+    });
+    recalcCompletion(k);
+    persistAll();
+    render();
+    showToast(`Added "${tpl.title}"`);
+  }
+
+  function saveNewTemplate() {
+    const titleEl = $("libTitle");
+    const setsEl = $("libSets");
+    const repsEl = $("libReps");
+    const title = titleEl.value.trim();
+    if (!title) {
+      titleEl.focus();
+      showToast("Enter a template name");
+      return;
+    }
+    state.templates.push({
+      title,
+      sets: setsEl.value.trim(),
+      reps: repsEl.value.trim()
+    });
+    titleEl.value = "";
+    setsEl.value = "";
+    repsEl.value = "";
+    persistAll();
+    render();
+    showToast("Saved to workout library!");
+  }
+
+  function deleteTemplate(idx) {
+    if (idx >= 0 && idx < state.templates.length) {
+      state.templates.splice(idx, 1);
+      persistAll();
+      render();
+      showToast("Template removed");
+    }
+  }
+
+  function toggleDayComplete(k) {
+    const sched = scheduleForKey(k);
+    const log = getLog(k);
+    if (log.done) {
+      log.done = false;
+      log.checks = [];
+      log.customTasks = log.customTasks.map(ct => ({ ...ct, done: false }));
+      persistAll();
+      render();
+      showToast("Marked incomplete");
+    } else {
+      log.checks = sched.tasks.map((_, i) => i);
+      log.customTasks = log.customTasks.map(ct => ({ ...ct, done: true }));
+      log.done = true;
+      log.loggedAt = new Date().toISOString();
+      persistAll();
+      render();
+      showToast("Day completed! Great work ✓");
+    }
+  }
+
+  function setRatingForKey(k, ratingVal) {
+    const log = getLog(k);
+    log.rating = log.rating === ratingVal ? 0 : ratingVal;
+    if (log.rating > 0 && !log.loggedAt) {
+      log.loggedAt = new Date().toISOString();
+    }
+    persistAll();
+    render();
+    if (log.rating > 0) {
+      const meta = STAR_META.find(m => m.val === log.rating);
+      showToast(`Rated ${log.rating}/5 ★ (${meta ? meta.desc : ""})`);
+    }
+  }
+
+  function syncReflectionInputsToState(context, explicitSave) {
+    const k = context === "today" ? todayKey() : keyForIndex(state.selectedDay);
+    const prefix = context === "today" ? "today" : "plan";
+    const actualEl = $(prefix + "ActualWork");
+    const commentEl = $(prefix + "Comment");
+    const log = getLog(k);
+
+    if (actualEl) log.actualWork = actualEl.value;
+    if (commentEl) log.comment = commentEl.value;
+    if ((log.actualWork.trim() || log.comment.trim() || log.rating > 0) && !log.loggedAt) {
+      log.loggedAt = new Date().toISOString();
+    }
+    persistAll();
+    if (explicitSave) {
+      render();
+      showToast("Saved ✓");
+    }
+  }
+
+  function addGoal() {
+    const input = $("goalInput");
+    const text = input.value.trim();
+    if (!text) {
+      input.focus();
+      return;
+    }
+    state.goals.push({ text, done: false });
+    input.value = "";
+    persistAll();
+    render();
+    showToast("Goal added!");
+  }
+
+  function toggleGoal(idx, checked) {
+    if (state.goals[idx]) {
+      state.goals[idx].done = checked;
+      persistAll();
+      render();
+    }
+  }
+
+  function deleteGoal(idx) {
+    if (idx >= 0 && idx < state.goals.length) {
+      state.goals.splice(idx, 1);
+      persistAll();
+      render();
+    }
+  }
+
+  function cycleWeek() {
+    state.currentWeek = state.currentWeek >= 4 ? 1 : state.currentWeek + 1;
+    persistAll();
+    render();
+    showToast(`Rotated to Week ${state.currentWeek}!`);
+  }
+
+  function setWeek(w) {
+    state.currentWeek = w;
+    persistAll();
+    render();
+    showToast(`Switched to Week ${w}`);
+  }
+
+  // AI Workout Generator Action
+  function runAiGenerator() {
+    const select = $("aiPromptSelect");
+    const customInput = $("aiCustomPrompt");
+    const focus = select.value;
+    const customText = customInput.value.trim();
+
+    const k = keyForIndex(state.selectedDay);
+    const log = getLog(k);
+
+    let generatedTitle = "AI Hockey Speed & Skill Drill";
+    let sets = "3 sets";
+    let reps = "20 reps";
+    let note = "AI Agenda: High-intensity execution with perfect form.";
+
+    if (focus === "explosive_speed") {
+      generatedTitle = "AI Explosive First 3 Strides";
+      sets = "4 sets";
+      reps = "6 reps";
+      note = "AI Agenda: Max effort acceleration from low hockey stance with 90s full rest.";
+    } else if (focus === "puck_control") {
+      generatedTitle = "AI Elite Stickhandling & Quick Hands";
+      sets = "3 sets";
+      reps = "90 seconds";
+      note = "AI Agenda: Soft wrists, wide base, eyes up, rapid puck manipulation.";
+    } else if (focus === "shot_power") {
+      generatedTitle = "AI Wrist & Snap Shot Mechanics";
+      sets = "4 sets";
+      reps = "20 pucks";
+      note = "AI Agenda: Weight transfer from back foot to front foot, quick release off blade.";
+    } else if (focus === "core_stability") {
+      generatedTitle = "AI Hockey Core Armor Routine";
+      sets = "3 sets";
+      reps = "45s holds";
+      note = "AI Agenda: Braced core and glutes; zero spinal rotation during movement.";
+    } else if (focus === "recovery_mobility") {
+      generatedTitle = "AI Skate Stride Mobility Flow";
+      sets = "2 rounds";
+      reps = "8 reps/side";
+      note = "AI Agenda: Deep ankle dorsiflexion and hip opening for wider stride extension.";
+    }
+
+    if (customText) {
+      generatedTitle = `AI Custom: ${customText}`;
+    }
+
+    log.customTasks.push({
+      title: generatedTitle,
+      sets,
+      reps,
+      note,
+      done: false
+    });
+
+    recalcCompletion(k);
+    customInput.value = "";
+    persistAll();
+    switchView("plan");
+    showToast("AI Generated Workout Added! ⚡");
+  }
+
+  // Stats Helpers
+  function hasActivity(log) {
+    return (
+      log.done ||
+      log.checks.length > 0 ||
+      log.customTasks.length > 0 ||
+      log.actualWork.trim().length > 0 ||
+      log.rating > 0 ||
+      log.comment.trim().length > 0
+    );
+  }
+
+  function computeWeekStats() {
+    let count = 0;
+    for (let i = 0; i < 7; i++) {
+      if (getLog(keyForIndex(i)).done) count++;
+    }
+    return count;
+  }
+
+  function computeStreaks() {
+    const cursor = new Date();
+    cursor.setHours(0, 0, 0, 0);
+    let streak = 0;
+    let k = dateKey(cursor);
+    if (!getLog(k).done) {
+      cursor.setDate(cursor.getDate() - 1);
+      k = dateKey(cursor);
+    }
+    while (getLog(k).done && streak < 730) {
+      streak++;
+      cursor.setDate(cursor.getDate() - 1);
+      k = dateKey(cursor);
+    }
+
+    let best = 0;
+    let run = 0;
+    const doneKeys = Object.keys(state.logs)
+      .filter(key => getLog(key).done)
+      .sort();
+    let prevDate = null;
+    for (const s of doneKeys) {
+      const parts = s.split("-");
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 12, 0, 0);
+      if (prevDate) {
+        const diffDays = Math.round((d - prevDate) / 86400000);
+        run = diffDays === 1 ? run + 1 : 1;
+      } else {
+        run = 1;
+      }
+      if (run > best) best = run;
+      prevDate = d;
+    }
+    return { streak, best };
+  }
+
+  // Render Helpers
+  function buildTasksHTML(sched, k) {
+    const log = getLog(k);
+    const builtIn = sched.tasks.map((t, i) => `
+      <label class="task">
+        <input class="check" type="checkbox" data-change="task" data-key="${k}" data-idx="${i}" ${log.checks.includes(i) ? "checked" : ""}>
+        <div class="task-body">
+          <strong>${escapeHtml(t[0])}</strong>
+          ${t[2] ? `<div><span class="req-badge">${escapeHtml(t[2])}</span></div>` : ""}
+          <p>${escapeHtml(t[1])}</p>
+        </div>
+      </label>
+    `).join("");
+
+    const agendaBanner = sched.agenda ? `
+      <div class="agenda-box">
+        <div class="agenda-label">⚡ Daily Micro-Agenda (Week ${state.currentWeek})</div>
+        <div>${escapeHtml(sched.agenda)}</div>
+      </div>
+    ` : "";
+
+    const custom = log.customTasks.map((ct, idx) => {
+      const sr = formatSetsReps(ct.sets, ct.reps);
+      return `
+        <div class="task">
+          <input class="check" type="checkbox" data-change="custom-task" data-key="${k}" data-idx="${idx}" ${ct.done ? "checked" : ""}>
+          <div class="task-body">
+            <strong>${escapeHtml(ct.title)} <span class="custom-badge">Added</span></strong>
+            ${sr ? `<div><span class="req-badge custom-req">${escapeHtml(sr)}</span></div>` : ""}
+            ${ct.note ? `<div class="agenda-box" style="margin-top:6px"><div class="agenda-label">Notes &amp; Agenda</div>${escapeHtml(ct.note)}</div>` : ""}
+          </div>
+          <button type="button" class="del-btn" aria-label="Remove added workout" data-action="remove-custom" data-key="${k}" data-idx="${idx}">×</button>
+        </div>
+      `;
+    }).join("");
+
+    return agendaBanner + builtIn + custom;
+  }
+
+  function buildChipsHTML(k) {
+    if (!state.templates.length) return "";
+    return state.templates.map((tpl, idx) => {
+      const sr = formatSetsReps(tpl.sets, tpl.reps);
+      return `<button type="button" class="chip" data-action="apply-template" data-key="${k}" data-idx="${idx}">+ ${escapeHtml(tpl.title)}${sr ? ` (${escapeHtml(sr)})` : ""}</button>`;
+    }).join("");
+  }
+
+  function buildStarRowHTML(k, currentRating) {
+    return STAR_META.map(m => `
+      <button type="button" class="star-btn ${currentRating === m.val ? "active" : ""}" data-action="rate" data-key="${k}" data-val="${m.val}">
+        ★ ${m.val}
+        <span>${m.desc}</span>
+      </button>
+    `).join("");
+  }
+
+  function switchView(viewName) {
+    state.view = viewName;
+    document.querySelectorAll(".view").forEach(el => {
+      el.classList.toggle("active", el.id === viewName);
+    });
+    document.querySelectorAll(".navbtn").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
+    });
+    render();
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function render() {
+    const now = new Date();
+    const todayIdx = dayIndex(now);
+    const todaySched = scheduleForKey(todayKey());
+    const tKey = todayKey();
+    const tLog = getLog(tKey);
+
+    $("todayLabel").textContent = now.toLocaleDateString(undefined, {
+      weekday: "short",
+      month: "short",
+      day: "numeric"
+    });
+
+    $("weekSubtitle").textContent = `WEEK ${state.currentWeek} ROTATION · AGENDAS ACTIVE`;
+    $("currentWeekIndicator").textContent = `Current: Week ${state.currentWeek} (Rotating)`;
+    $("heroEyebrow").textContent = `Today's mission (Week ${state.currentWeek})`;
+    $("aiWeekBadge").textContent = `WEEK ${state.currentWeek} ACTIVE`;
+
+    // Hero
+    $("heroTitle").textContent = todaySched.title;
+    $("heroDesc").textContent = todaySched.desc;
+    $("heroType").textContent = todaySched.tag;
+
+    // Top Stats
+    const weekDone = computeWeekStats();
+    const streaks = computeStreaks();
+    const allKeys = Object.keys(state.logs);
+    const completedTotal = allKeys.filter(k => getLog(k).done).length;
+
+    $("weekCount").textContent = `${weekDone}/7`;
+    $("weekPercent").textContent = `${Math.round((weekDone / 7) * 100)}%`;
+    $("weekBar").style.width = `${(weekDone / 7) * 100}%`;
+    $("streakCount").textContent = String(streaks.streak);
+    $("historyCount").textContent = String(completedTotal);
+
+    // Today Checklist
+    const totalTodayItems = todaySched.tasks.length + tLog.customTasks.length;
+    const doneTodayItems =
+      tLog.checks.filter(i => i >= 0 && i < todaySched.tasks.length).length +
+      tLog.customTasks.filter(ct => ct.done).length;
+
+    $("todayWorkTitle").textContent = todaySched.title;
+    $("todayTasks").innerHTML = buildTasksHTML(todaySched, tKey);
+    $("todaySavedChips").innerHTML = buildChipsHTML(tKey);
+    $("todayStatus").textContent = tLog.done
+      ? "COMPLETED"
+      : doneTodayItems > 0
+      ? "IN PROGRESS"
+      : "NOT STARTED";
+    $("taskProgress").textContent = `${doneTodayItems} of ${totalTodayItems} completed`;
+
+    const completeBtn = $("completeBtn");
+    if (tLog.done) {
+      completeBtn.textContent = "Completed ✓ (Undo)";
+      completeBtn.className = "btn secondary";
+    } else {
+      completeBtn.textContent = "Complete day";
+      completeBtn.className = "btn";
+    }
+
+    // Today Reflection & Stars
+    if (document.activeElement !== $("todayActualWork")) {
+      $("todayActualWork").value = tLog.actualWork;
+    }
+    if (document.activeElement !== $("todayComment")) {
+      $("todayComment").value = tLog.comment;
+    }
+    $("todayRatingRow").innerHTML = buildStarRowHTML(tKey, tLog.rating);
+    const todayStarMeta = STAR_META.find(m => m.val === tLog.rating);
+    $("todayRatingBadge").textContent = tLog.rating
+      ? `${tLog.rating} / 5 — ${todayStarMeta ? todayStarMeta.desc : ""}`
+      : "UNRATED";
+    $("todayRatingCaption").textContent = tLog.rating
+      ? `Rate yourself (${tLog.rating} / 5 — ${todayStarMeta ? todayStarMeta.desc : ""})`
+      : "Rate yourself (1–5)";
+
+    // Plan View Day Picker
+    $("planHeaderEyebrow").textContent = `Your weekly schedule (Week ${state.currentWeek})`;
+    $("dayPicker").innerHTML = SCHEDULE_WEEKS[state.currentWeek].map((d, i) => {
+      const k = keyForIndex(i);
+      const isDone = getLog(k).done;
+      const parts = k.split("-");
+      const dayNum = Number(parts[2]);
+      return `<button type="button" class="day ${i === state.selectedDay ? "selected" : ""} ${isDone ? "done" : ""}" data-action="select-day" data-day="${i}"><b>${d.name.slice(0, 3)}</b>${dayNum}</button>`;
+    }).join("");
+
+    // Plan Selected Day Card
+    const pKey = keyForIndex(state.selectedDay);
+    const pSched = scheduleForKey(pKey);
+    const pLog = getLog(pKey);
+    const totalPlanItems = pSched.tasks.length + pLog.customTasks.length;
+    const donePlanItems =
+      pLog.checks.filter(i => i >= 0 && i < pSched.tasks.length).length +
+      pLog.customTasks.filter(ct => ct.done).length;
+
+    $("planDayLabel").textContent = pSched.name.toUpperCase();
+    $("planTitle").textContent = pSched.title;
+    $("planTag").textContent = pSched.tag;
+    $("planDesc").textContent = pSched.desc;
+    $("planTasks").innerHTML = buildTasksHTML(pSched, pKey);
+    $("planSavedChips").innerHTML = buildChipsHTML(pKey);
+    $("planStatus").textContent = pLog.done
+      ? "Completed ✓"
+      : `${donePlanItems}/${totalPlanItems} checklist items`;
+
+    const planLogBtn = $("planLogBtn");
+    if (pLog.done) {
+      planLogBtn.textContent = "Completed ✓ (Undo)";
+      planLogBtn.className = "btn secondary sm";
+    } else {
+      planLogBtn.textContent = "Log this day";
+      planLogBtn.className = "btn sm";
+    }
+
+    if (document.activeElement !== $("planActualWork")) {
+      $("planActualWork").value = pLog.actualWork;
+    }
+    if (document.activeElement !== $("planComment")) {
+      $("planComment").value = pLog.comment;
+    }
+    $("planRatingRow").innerHTML = buildStarRowHTML(pKey, pLog.rating);
+    const planStarMeta = STAR_META.find(m => m.val === pLog.rating);
+    $("planRatingCaption").textContent = pLog.rating
+      ? `Rate yourself (${pLog.rating} / 5 — ${planStarMeta ? planStarMeta.desc : ""})`
+      : "Rate yourself (1–5)";
+
+    // Saved Workout Library
+    $("savedWorkoutCount").textContent = `${state.templates.length} SAVED`;
+    $("savedWorkoutList").innerHTML = state.templates.length
+      ? state.templates.map((tpl, idx) => {
+          const sr = formatSetsReps(tpl.sets, tpl.reps);
+          return `
+            <div class="list-item">
+              <div style="flex:1;min-width:0">
+                <strong style="font-size:13px">${escapeHtml(tpl.title)}</strong>
+                ${sr ? `<div><span class="req-badge custom-req">${escapeHtml(sr)}</span></div>` : ""}
+              </div>
+              <button type="button" class="btn secondary sm" data-action="apply-template" data-key="${pKey}" data-idx="${idx}">+ Add to day</button>
+              <button type="button" class="del-btn" aria-label="Delete template" data-action="delete-template" data-idx="${idx}">×</button>
+            </div>
+          `;
+        }).join("")
+      : '<div class="small muted">No saved templates yet. Add one above to reuse anytime.</div>';
+    // Exercise Guide - dynamically generated from the selected day and current rotation week
+    const activeGuides = pSched.guides || GUIDES;
+    $("exerciseGuide").innerHTML = activeGuides.map(g => `
+      <details>
+        <summary>
+          <span>${escapeHtml(g[0])}</span>
+          <span class="guide-sr">${escapeHtml(g[1])}</span>
+        </summary>
+        <p>${escapeHtml(g[2])}</p>
+      </details>
+    `).join("");
+
+    // History View
+    const activeEntries = allKeys.filter(k => hasActivity(getLog(k))).sort().reverse();
+    const ratings = activeEntries.map(k => getLog(k).rating).filter(r => r > 0);
+    const avgRating = ratings.length
+      ? (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1) + " ★"
+      : "—";
+
+    $("histTotal").textContent = String(completedTotal);
+    $("histStreak").textContent = String(streaks.streak);
+    $("histBest").textContent = String(streaks.best);
+    $("histAvgRating").textContent = avgRating;
+
+    $("historyList").innerHTML = activeEntries.length
+      ? activeEntries.slice(0, 40).map(k => {
+          const entry = getLog(k);
+          const sched = scheduleForKey(k);
+          const parts = k.split("-");
+          const dObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 12, 0, 0);
+          const dateNice = dObj.toLocaleDateString(undefined, {
+            weekday: "short",
+            month: "short",
+            day: "numeric"
+          });
+          const dIdx = dayIndex(dObj);
+          const inCurrentWeek = keyForIndex(dIdx) === k;
+
+          return `
+            <div class="hist-card">
+              <div class="row">
+                <div>
+                  <strong style="font-size:14px">${escapeHtml(dateNice)}</strong>
+                  <div class="small muted">Plan: ${escapeHtml(sched.title)}</div>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+                  ${entry.rating ? `<span class="pill gold">★ ${entry.rating}/5</span>` : ""}
+                  <span class="pill">${entry.done ? "DONE ✓" : "LOGGED"}</span>
+                  ${inCurrentWeek ? `<button type="button" class="btn secondary sm" data-action="edit-history-day" data-day="${dIdx}">Edit</button>` : ""}
+                </div>
+              </div>
+
+              ${entry.customTasks.length ? `
+                <div class="hist-tags">
+                  ${entry.customTasks.map(ct => {
+                    const sr = formatSetsReps(ct.sets, ct.reps);
+                    return `<span class="custom-badge" style="margin-left:0">${ct.done ? "✓ " : ""}${escapeHtml(ct.title)}${sr ? ` (${escapeHtml(sr)})` : ""}</span>`;
+                  }).join("")}
+                </div>
+              ` : ""}
+
+              ${entry.actualWork.trim() ? `
+                <div class="hist-box">
+                  <div class="eyebrow" style="font-size:9px;margin-bottom:3px">What I did</div>
+                  <div>${escapeHtml(entry.actualWork)}</div>
+                </div>
+              ` : ""}
+
+              ${entry.comment.trim() ? `
+                <div class="hist-box" style="border-color:#2d3b30">
+                  <div class="eyebrow" style="font-size:9px;color:var(--muted);margin-bottom:3px">Comment</div>
+                  <div class="muted">${escapeHtml(entry.comment)}</div>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("")
+      : "No completed days yet. Your first logged session will show up here.";
+
+    // Goals View
+    const activeGoals = state.goals.filter(g => !g.done).length;
+    $("goalCount").textContent = `${activeGoals} ACTIVE`;
+    $("goalList").innerHTML = state.goals.length
+      ? state.goals.map((g, idx) => `
+          <div class="list-item">
+            <input class="check" type="checkbox" data-change="goal" data-idx="${idx}" ${g.done ? "checked" : ""}>
+            <span style="flex:1;font-size:13.5px;${g.done ? "text-decoration:line-through;color:var(--muted)" : ""}">${escapeHtml(g.text)}</span>
+            <button type="button" class="del-btn" aria-label="Delete goal" data-action="delete-goal" data-idx="${idx}">×</button>
+          </div>
+        `).join("")
+      : "Add a goal to get started.";
+  }
+
+  // Global Event Delegation (Clicks)
+  document.addEventListener("click", function (e) {
+    const target = e.target.closest("[data-action]");
+    if (!target) return;
+
+    const action = target.getAttribute("data-action");
+
+    if (action === "nav") {
+      const view = target.getAttribute("data-view");
+      if (view) {
+        if (view === "plan") {
+          state.selectedDay = (new Date().getDay() + 6) % 7;
+        }
+        switchView(view);
+      }
+    } else if (action === "go-plan-today") {
+      state.selectedDay = (new Date().getDay() + 6) % 7;
+      switchView("plan");
+    } else if (action === "select-day") {
+      const day = Number(target.getAttribute("data-day"));
+      if (day >= 0 && day <= 6) {
+        state.selectedDay = day;
+        render();
+      }
+    } else if (action === "edit-history-day") {
+      const day = Number(target.getAttribute("data-day"));
+      if (day >= 0 && day <= 6) {
+        state.selectedDay = day;
+        switchView("plan");
+      }
+    } else if (action === "add-custom") {
+      const context = target.getAttribute("data-context") || "today";
+      addCustomWorkoutFromContext(context);
+    } else if (action === "remove-custom") {
+      const k = target.getAttribute("data-key");
+      const idx = Number(target.getAttribute("data-idx"));
+      if (k) removeCustomTask(k, idx);
+    } else if (action === "apply-template") {
+      const k = target.getAttribute("data-key");
+      const idx = Number(target.getAttribute("data-idx"));
+      if (k) addTemplateToKey(k, idx);
+    } else if (action === "save-template") {
+      saveNewTemplate();
+    } else if (action === "delete-template") {
+      const idx = Number(target.getAttribute("data-idx"));
+      deleteTemplate(idx);
+    } else if (action === "toggle-complete-today") {
+      toggleDayComplete(todayKey());
+    } else if (action === "toggle-complete-plan") {
+      toggleDayComplete(keyForIndex(state.selectedDay));
+    } else if (action === "rate") {
+      const k = target.getAttribute("data-key");
+      const val = Number(target.getAttribute("data-val"));
+      if (k && val) setRatingForKey(k, val);
+    } else if (action === "save-reflection") {
+      const context = target.getAttribute("data-context") || "today";
+      syncReflectionInputsToState(context, true);
+    } else if (action === "cycle-week") {
+      cycleWeek();
+    } else if (action === "set-week") {
+      const w = Number(target.getAttribute("data-week"));
+      if (w >= 1 && w <= 4) setWeek(w);
+    } else if (action === "run-ai-generator") {
+      runAiGenerator();
+    } else if (action === "add-goal") {
+      addGoal();
+    } else if (action === "delete-goal") {
+      const idx = Number(target.getAttribute("data-idx"));
+      deleteGoal(idx);
+    }
+  });
+
+  // Global Event Delegation (Checkboxes)
+  document.addEventListener("change", function (e) {
+    const target = e.target;
+    if (!target || !target.matches("[data-change]")) return;
+
+    const kind = target.getAttribute("data-change");
+    const idx = Number(target.getAttribute("data-idx"));
+    const checked = Boolean(target.checked);
+
+    if (kind === "task") {
+      const k = target.getAttribute("data-key");
+      if (k) toggleBuiltInTask(k, idx, checked);
+    } else if (kind === "custom-task") {
+      const k = target.getAttribute("data-key");
+      if (k) toggleCustomTask(k, idx, checked);
+    } else if (kind === "goal") {
+      toggleGoal(idx, checked);
+    }
+  });
+
+  // Global Event Delegation (Auto-save Textareas)
+  document.addEventListener("input", function (e) {
+    const target = e.target;
+    if (!target || !target.matches("[data-reflection]")) return;
+    const context = target.getAttribute("data-context") || "today";
+    syncReflectionInputsToState(context, false);
+  });
+
+  // Enter Key Shortcuts for Inputs
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+    const id = e.target && e.target.id;
+    if (!id) return;
+
+    if (id === "goalInput") {
+      e.preventDefault();
+      addGoal();
+    } else if (id.startsWith("todayCustom")) {
+      e.preventDefault();
+      addCustomWorkoutFromContext("today");
+    } else if (id.startsWith("planCustom")) {
+      e.preventDefault();
+      addCustomWorkoutFromContext("plan");
+    } else if (id.startsWith("lib")) {
+      e.preventDefault();
+      saveNewTemplate();
+    } else if (id === "aiCustomPrompt") {
+      e.preventDefault();
+      runAiGenerator();
+    }
+  });
+
+  // Anti-Zoom Protections
+  let lastTouchEnd = 0;
+
+  document.addEventListener("touchstart", function (e) {
+    if (e.touches && e.touches.length > 1) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  document.addEventListener("touchmove", function (e) {
+    if ((e.touches && e.touches.length > 1) || (typeof e.scale === "number" && e.scale !== 1)) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  document.addEventListener("touchend", function (e) {
+    const now = Date.now();
+    const targetTag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+    const isTextField = targetTag === "INPUT" || targetTag === "TEXTAREA" || targetTag === "SELECT";
+    if (!isTextField && now - lastTouchEnd <= 300) {
+      e.preventDefault();
+    }
+    lastTouchEnd = now;
+  }, { passive: false });
+
+  ["gesturestart", "gesturechange", "gestureend"].forEach(function (evtName) {
+    document.addEventListener(evtName, function (e) {
+      e.preventDefault();
+    }, { passive: false });
+  });
+
+  document.addEventListener("wheel", function (e) {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && (e.key === "+" || e.key === "-" || e.key === "=" || e.key === "_" || e.key === "0")) {
+      e.preventDefault();
+    }
+  });
+
+  // Safe Service Worker Registration
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      try {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      } catch (err) {}
+    });
+  }
+
+  // Initial Render
+  render();
+})();
+</script>
+</body>
+</html>
