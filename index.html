@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#101410">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -11,2101 +11,407 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Hockey Development</title>
 <style>
-  :root {
-    --bg: #090c0a;
-    --panel: #121914;
-    --panel2: #18221b;
-    --line: #29352c;
-    --green: #a5ff36;
-    --muted: #9aa79b;
-    --white: #f4f8f2;
-    --red: #ff6b6b;
-    --gold: #ffd166;
-  }
-
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: radial-gradient(ellipse at top, #17251a 0%, #090c0a 55%);
-    color: var(--white);
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-    touch-action: pan-x pan-y;
-    overscroll-behavior: none;
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-  }
-
-  button, input, textarea, select, label, summary {
-    touch-action: manipulation;
-  }
-
-  .app {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: env(safe-area-inset-top) 16px calc(96px + env(safe-area-inset-bottom));
-  }
-
-  header {
-    padding: 24px 2px 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-  }
-
-  .logo {
-    width: 43px;
-    height: 43px;
-    border-radius: 13px;
-    background: var(--green);
-    color: #0a1008;
-    display: grid;
-    place-items: center;
-    font-weight: 900;
-    font-size: 20px;
-    box-shadow: 0 0 24px #a5ff3630;
-    flex-shrink: 0;
-  }
-
-  h1 {
-    font-size: 20px;
-    margin: 0;
-    letter-spacing: -0.5px;
-  }
-
-  .sub {
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 4px;
-    letter-spacing: 0.4px;
-  }
-
-  .date {
-    font-size: 12px;
-    color: var(--muted);
-    text-align: right;
-    flex-shrink: 0;
-  }
-
-  h2 {
-    font-size: 19px;
-    margin: 4px 0 14px;
-    letter-spacing: -0.3px;
-  }
-
-  h3 {
-    font-size: 15px;
-    margin: 0 0 10px;
-  }
-
-  .panel {
-    background: linear-gradient(145deg, #172019, #111713);
-    border: 1px solid var(--line);
-    border-radius: 19px;
-    padding: 17px;
-    margin: 12px 0;
-    box-shadow: 0 10px 30px #00000040;
-  }
-
-  .hero {
-    background: linear-gradient(120deg, #1c2b1d, #111812 75%);
-    border-color: #3c5633;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero::after {
-    content: "";
-    position: absolute;
-    width: 180px;
-    height: 180px;
-    border: 1px solid #a5ff3620;
-    border-radius: 50%;
-    right: -75px;
-    top: -80px;
-    box-shadow: 0 0 0 22px #a5ff3608, 0 0 0 45px #a5ff3606;
-    pointer-events: none;
-  }
-
-  .eyebrow {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    color: var(--green);
-    font-weight: 800;
-    text-transform: uppercase;
-  }
-
-  .hero h2 {
-    font-size: 24px;
-    margin: 7px 0;
-  }
-
-  .hero p {
-    color: #b8c4b8;
-    font-size: 13px;
-    line-height: 1.5;
-    margin: 0;
-    max-width: 90%;
-  }
-
-  .row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .muted { color: var(--muted); }
-  .small { font-size: 12px; }
-  .big { font-size: 28px; font-weight: 850; letter-spacing: -1px; }
-
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 9px;
-  }
-
-  .stats.four {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (min-width: 520px) {
-    .stats.four {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  .stat {
-    background: #0d130f;
-    border: 1px solid var(--line);
-    padding: 13px;
-    border-radius: 14px;
-  }
-
-  .stat .big {
-    font-size: 24px;
-  }
-
-  .stat label {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-    margin-top: 3px;
-    letter-spacing: 0.4px;
-  }
-
-  .progress {
-    height: 8px;
-    background: #29332b;
-    border-radius: 10px;
-    overflow: hidden;
-    margin: 12px 0 6px;
-  }
-
-  .bar {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #78d91c, var(--green));
-    border-radius: 10px;
-    transition: width 0.25s ease;
-  }
-
-  /* Buttons */
-  .btn {
-    border: 0;
-    border-radius: 12px;
-    padding: 12px 15px;
-    font-weight: 800;
-    background: var(--green);
-    color: #0a1008;
-    font-size: 13px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
-    position: relative;
-    z-index: 1;
-  }
-
-  .btn:active {
-    transform: scale(0.97);
-  }
-
-  .btn.secondary {
-    background: #243027;
-    color: var(--white);
-    border: 1px solid #3b4b3e;
-  }
-
-  .btn.ghost {
-    background: transparent;
-    color: var(--green);
-    border: 1px solid #48623d;
-  }
-
-  .btn.sm {
-    padding: 8px 12px;
-    font-size: 12px;
-    border-radius: 10px;
-  }
-
-  .btn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-
-  /* Checklist & Tasks */
-  .task {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 12px 0;
-    border-bottom: 1px solid #263129;
-  }
-
-  .task:last-child {
-    border-bottom: 0;
-  }
-
-  .task-body {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .check {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 23px;
-    height: 23px;
-    flex: 0 0 23px;
-    border: 1.5px solid #667366;
-    border-radius: 7px;
-    margin: 1px 0 0;
-    cursor: pointer;
-    background: #0d130f;
-    display: grid;
-    place-items: center;
-  }
-
-  .check:checked {
-    background: var(--green);
-    border-color: var(--green);
-  }
-
-  .check:checked::after {
-    content: "✓";
-    color: #0b1009;
-    font-weight: 900;
-    font-size: 14px;
-    line-height: 1;
-  }
-
-  .task strong {
-    font-size: 13.5px;
-    display: inline-block;
-  }
-
-  .task p {
-    margin: 5px 0 0;
-    color: var(--muted);
-    font-size: 11.5px;
-    line-height: 1.45;
-  }
-
-  .req-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 6px;
-    font-size: 11px;
-    font-weight: 750;
-    color: #d6f5b0;
-    background: #19261b;
-    border: 1px solid #334a35;
-    padding: 3px 9px;
-    border-radius: 8px;
-  }
-
-  .req-badge.custom-req {
-    color: #c2f5f5;
-    background: #142426;
-    border-color: #29494c;
-  }
-
-  .custom-badge {
-    display: inline-block;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: #1f3322;
-    color: var(--green);
-    border: 1px solid #3c5c38;
-    margin-left: 6px;
-    vertical-align: middle;
-  }
-
-  .del-btn {
-    background: #19211b;
-    border: 1px solid #354238;
-    color: var(--muted);
-    border-radius: 8px;
-    min-width: 30px;
-    height: 30px;
-    padding: 0 8px;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-grid;
-    place-items: center;
-    flex-shrink: 0;
-  }
-
-  .del-btn:hover, .del-btn:active {
-    color: var(--red);
-    border-color: var(--red);
-  }
-
-  /* Forms & Inputs */
-  input[type="text"], textarea, select {
-    width: 100%;
-    background: #0b110d;
-    color: var(--white);
-    border: 1px solid #3b4b3e;
-    border-radius: 11px;
-    padding: 11px 12px;
-    font-size: 16px;
-    font-family: inherit;
-    outline: none;
-  }
-
-  input[type="text"]:focus, textarea:focus, select:focus {
-    border-color: var(--green);
-  }
-
-  textarea {
-    resize: vertical;
-    min-height: 70px;
-    line-height: 1.45;
-  }
-
-  .add-box {
-    background: #0e1410;
-    border: 1px solid #263329;
-    border-radius: 14px;
-    padding: 13px;
-    margin-top: 14px;
-  }
-
-  .form-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .sr-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-
-  @media (min-width: 560px) {
-    .form-grid {
-      grid-template-columns: 1.4fr 1fr auto;
-    }
-  }
-
-  .field-group {
-    margin-top: 13px;
-  }
-
-  .field-label {
-    display: block;
-    font-size: 11px;
-    font-weight: 750;
-    color: var(--muted);
-    margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-  }
-
-  /* Quick Template Chips */
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 10px;
-  }
-
-  .chip {
-    background: #162119;
-    border: 1px solid #334637;
-    color: #cfe0cf;
-    border-radius: 20px;
-    padding: 6px 11px;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .chip:active, .chip:hover {
-    border-color: var(--green);
-    color: var(--green);
-  }
-
-  /* Star Rating Selector */
-  .star-row {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
-  }
-
-  .star-btn {
-    background: #0d130f;
-    border: 1px solid #334236;
-    color: var(--muted);
-    border-radius: 11px;
-    padding: 9px 4px;
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-    text-align: center;
-    transition: all 0.12s ease;
-  }
-
-  .star-btn span {
-    display: block;
-    font-size: 9px;
-    font-weight: 600;
-    margin-top: 2px;
-    opacity: 0.9;
-  }
-
-  .star-btn.active {
-    background: #1e311d;
-    border-color: var(--green);
-    color: var(--green);
-    box-shadow: 0 0 14px #a5ff3622;
-  }
-
-  /* Navigation */
-  nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: #0d120ff2;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-top: 1px solid var(--line);
-    padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
-    display: flex;
-    justify-content: center;
-    z-index: 30;
-  }
-
-  .navinner {
-    width: min(720px, 100%);
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-  }
-
-  .navbtn {
-    background: transparent;
-    border: 0;
-    color: #8d9b8f;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 8px 4px;
-    border-radius: 11px;
-    cursor: pointer;
-  }
-
-  .navbtn span {
-    display: block;
-    font-size: 18px;
-    margin-bottom: 3px;
-  }
-
-  .navbtn.active {
-    background: #1c2a1e;
-    color: var(--green);
-  }
-
-  .view {
-    display: none;
-  }
-
-  .view.active {
-    display: block;
-  }
-
-  /* Day Picker */
-  .daylist {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 5px;
-    margin: 12px 0;
-  }
-
-  .day {
-    background: #101711;
-    border: 1px solid var(--line);
-    border-radius: 11px;
-    padding: 10px 2px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 11px;
-    cursor: pointer;
-  }
-
-  .day b {
-    display: block;
-    color: var(--white);
-    font-size: 12px;
-    margin-bottom: 4px;
-  }
-
-  .day.selected {
-    border-color: var(--green);
-    background: #1b2a1b;
-  }
-
-  .day.done b::after {
-    content: " ✓";
-    color: var(--green);
-  }
-
-  .pill {
-    display: inline-block;
-    border-radius: 20px;
-    background: #243326;
-    color: var(--green);
-    padding: 5px 10px;
-    font-size: 10px;
-    font-weight: 800;
-    white-space: nowrap;
-  }
-
-  .pill.gold {
-    background: #332c19;
-    color: var(--gold);
-  }
-
-  /* Details Accordion */
-  details {
-    border-top: 1px solid var(--line);
-    padding: 12px 0;
-  }
-
-  details:first-of-type {
-    border-top: 0;
-  }
-
-  summary {
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 750;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    list-style: none;
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .guide-sr {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--green);
-    background: #1a281c;
-    border: 1px solid #324a34;
-    padding: 2px 8px;
-    border-radius: 99px;
-    white-space: nowrap;
-  }
-
-  details p {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.55;
-    margin: 8px 0 0;
-  }
-
-  /* Goals & Library Items */
-  .list-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .list-item:last-child {
-    border-bottom: 0;
-  }
-
-  /* History Cards */
-  .hist-card {
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .hist-card:last-child {
-    border-bottom: 0;
-    padding-bottom: 4px;
-  }
-
-  .hist-box {
-    background: #0d130f;
-    border: 1px solid #243027;
-    border-radius: 12px;
-    padding: 10px 12px;
-    margin-top: 8px;
-    font-size: 12.5px;
-    line-height: 1.5;
-  }
-
-  .hist-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 8px;
-  }
-
-  /* Toast Notification */
-  .toast {
-    position: fixed;
-    top: 16px;
-    left: 50%;
-    transform: translateX(-50%) translateY(-90px);
-    background: #1b2b1d;
-    border: 1px solid var(--green);
-    color: var(--white);
-    padding: 10px 18px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 800;
-    z-index: 60;
-    box-shadow: 0 10px 25px #00000090;
-    transition: transform 0.22s ease;
-    pointer-events: none;
-  }
-
-  .toast.show {
-    transform: translateX(-50%) translateY(0);
-  }
-
-  .empty {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.5;
-    padding: 12px 0;
-  }
-
-  .notice {
-    background: #1b251c;
-    border: 1px solid #3c5138;
-    border-radius: 13px;
-    padding: 12px;
-    color: #c4d0c3;
-    font-size: 11.5px;
-    line-height: 1.5;
-    margin: 12px 0;
-  }
-
-  footer {
-    color: #718073;
-    text-align: center;
-    font-size: 10px;
-    padding: 18px 0;
-    letter-spacing: 0.6px;
-  }
+:root{--bg:#090c0a;--panel:#121914;--panel2:#18221b;--line:#29352c;--green:#a5ff36;--muted:#9aa79b;--white:#f4f8f2;--red:#ff6b6b}
+*{box-sizing:border-box;touch-action:manipulation}
+html,body{margin:0;background:radial-gradient(ellipse at top,#17251a 0,#090c0a 55%);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;touch-action:pan-x pan-y;user-select:none}
+.app{max-width:720px;margin:auto;padding:env(safe-area-inset-top) 16px calc(88px + env(safe-area-inset-bottom))}
+header{padding:25px 2px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:13px;background:var(--green);color:#0a1008;display:grid;place-items:center;font-weight:1000;font-size:20px;box-shadow:0 0 24px #a5ff3630}
+h1{font-size:20px;margin:0;letter-spacing:-.5px} .sub{color:var(--muted);font-size:12px;margin-top:4px}
+.date{font-size:12px;color:var(--muted);text-align:right}
+h2{font-size:19px;margin:4px 0 14px;letter-spacing:-.3px}h3{font-size:14px;margin:0 0 10px}
+.panel{background:linear-gradient(145deg,#172019,#111713);border:1px solid var(--line);border-radius:19px;padding:17px;margin:12px 0;box-shadow:0 10px 30px #0003}
+.hero{background:linear-gradient(120deg,#1c2b1d,#111812 75%);border-color:#3c5633;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #a5ff3620;border-radius:50%;right:-75px;top:-80px;box-shadow:0 0 0 22px #a5ff3608,0 0 0 45px #a5ff3606}
+.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--green);font-weight:800;text-transform:uppercase}
+.hero h2{font-size:24px;margin:7px 0}.hero p{color:#b8c4b8;font-size:13px;line-height:1.5;margin:0;max-width:85%}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.small{font-size:12px}.big{font-size:30px;font-weight:850;letter-spacing:-1px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#0d130f;border:1px solid var(--line);padding:13px;border-radius:14px}.stat .big{font-size:25px}.stat label{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.progress{height:8px;background:#29332b;border-radius:10px;overflow:hidden;margin:12px 0 5px}.bar{height:100%;width:0;background:linear-gradient(90deg,#78d91c,var(--green));border-radius:10px;transition:width .25s}
+.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:800;background:var(--green);color:#0a1008;font-size:13px;cursor:pointer}.btn.secondary{background:#243027;color:var(--white);border:1px solid #3b4b3e}.btn.ghost{background:transparent;color:var(--green);border:1px solid #48623d}.btn:disabled{opacity:.45}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #263129}.task:last-child{border:0}
+.check{appearance:none;width:22px;height:22px;flex:0 0 22px;border:1.5px solid #667366;border-radius:7px;margin:1px 0 0;cursor:pointer;background:#0d130f}
+.check:checked{background:var(--green);border-color:var(--green)}.check:checked:after{content:"✓";display:block;color:#0b1009;font-weight:1000;text-align:center;line-height:20px}
+.task strong{font-size:13px}.task p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:1.45}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0d120fef;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:10}
+.navinner{width:min(720px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.navbtn{background:transparent;border:0;color:#8d9b8f;font-size:10px;padding:7px 2px;border-radius:10px;cursor:pointer}
+.navbtn span{display:block;font-size:18px;margin-bottom:3px}.navbtn.active{background:#1c2a1e;color:var(--green)}
+.view{display:none}.view.active{display:block}
+.daylist{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}
+.day{background:#101711;border:1px solid var(--line);border-radius:11px;padding:9px 2px;text-align:center;color:var(--muted);font-size:10px;cursor:pointer}
+.day b{display:block;color:var(--white);font-size:13px;margin-bottom:5px}.day.selected{border-color:var(--green);background:#1b2a1b}.day.done b:after{content:" ✓";color:var(--green)}
+.pill{display:inline-block;border-radius:20px;background:#243326;color:var(--green);padding:5px 9px;font-size:10px;font-weight:800}
+.target-badge{display:inline-block;background:#1a281d;border:1px solid #324634;color:#a5ff36;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;margin-top:5px}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-size:13px;font-weight:750}details p{color:var(--muted);font-size:12px;line-height:1.55;margin:8px 0 0}
+input[type=text],textarea{width:100%;background:#0b110d;color:var(--white);border:1px solid #3b4b3e;border-radius:11px;padding:12px;font-size:16px;outline:none;font-family:inherit}
+input:focus,textarea:focus{border-color:var(--green)}
+.goal{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.goal:last-child{border:0}.goal span{flex:1;font-size:13px}
+.empty{color:var(--muted);font-size:13px;line-height:1.5;padding:14px 0}
+.notice{background:#1b251c;border:1px solid #3c5138;border-radius:13px;padding:12px;color:#c4d0c3;font-size:11px;line-height:1.5;margin:12px 0}
+.star-rating{display:flex;gap:8px;font-size:24px;cursor:pointer;margin:8px 0}
+.star{color:#334436;transition:color .15s}.star.active{color:var(--green)}
+.custom-box{background:#141e16;border:1px dashed #364c39;padding:14px;border-radius:14px;margin-top:14px}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:#1c291e;border:1px solid #3b523f;color:var(--green);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
+footer{color:#718073;text-align:center;font-size:10px;padding:18px 0}
+@media(min-width:600px){.app{padding-left:22px;padding-right:22px}.hero h2{font-size:28px}}
 </style>
 </head>
 <body>
-<div id="toast" class="toast" role="status" aria-live="polite">Saved!</div>
-
 <div class="app">
-  <header>
-    <div class="brand">
-      <div class="logo">HD</div>
-      <div>
-        <h1>Hockey Development</h1>
-        <div class="sub">BUILD YOUR GAME. ONE DAY AT A TIME.</div>
-      </div>
-    </div>
-    <div class="date" id="todayLabel"></div>
-  </header>
+<header><div class="brand"><div class="logo">HD</div><div><h1>Hockey Development</h1><div class="sub">BUILD YOUR GAME. ONE DAY AT A TIME.</div></div></div><div class="date" id="todayLabel"></div></header>
 
-  <!-- ==================== TODAY VIEW ==================== -->
-  <section id="dashboard" class="view active">
-    <div class="panel hero">
-      <div class="eyebrow">Today's mission</div>
-      <h2 id="heroTitle">Get better today.</h2>
-      <p id="heroDesc">Small, consistent work adds up. Complete today's planned session and recover well.</p>
-      <div style="margin-top:16px" class="row">
-        <span class="pill" id="heroType">TRAINING DAY</span>
-        <button type="button" class="btn" data-action="go-plan-today">View workout →</button>
-      </div>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><div class="big" id="weekCount">0/7</div><label>THIS WEEK</label></div>
-      <div class="stat"><div class="big" id="streakCount">0</div><label>DAY STREAK</label></div>
-      <div class="stat"><div class="big" id="historyCount">0</div><label>SESSIONS LOGGED</label></div>
-    </div>
-
-    <div class="panel">
-      <div class="row">
-        <h3 style="margin:0">Weekly progress</h3>
-        <span class="small muted" id="weekPercent">0%</span>
-      </div>
-      <div class="progress"><div class="bar" id="weekBar"></div></div>
-      <div class="small muted">Complete your planned session, add extra skill work if feeling fresh, and log how you did.</div>
-    </div>
-
-    <!-- TODAY'S CHECKLIST + CUSTOM WORKOUTS -->
-    <div class="panel">
-      <div class="row">
-        <div>
-          <div class="eyebrow">Today's checklist</div>
-          <h3 id="todayWorkTitle" style="margin:6px 0 0">Loading…</h3>
-        </div>
-        <span class="pill" id="todayStatus">NOT STARTED</span>
-      </div>
-
-      <div id="todayTasks" style="margin-top:6px"></div>
-
-      <!-- Add Custom Workout to Today -->
-      <div class="add-box">
-        <div class="eyebrow" style="margin-bottom:8px">+ Add custom workout or drill to today</div>
-        <div class="form-grid">
-          <input id="todayCustomTitle" type="text" maxlength="70" placeholder="Workout / drill (e.g. Wrist shots)">
-          <div class="sr-grid">
-            <input id="todayCustomSets" type="text" maxlength="25" placeholder="Sets (e.g. 3 sets)">
-            <input id="todayCustomReps" type="text" maxlength="30" placeholder="Reps/Time (e.g. 15 reps)">
-          </div>
-          <button type="button" class="btn sm" data-action="add-custom" data-context="today">+ Add workout</button>
-        </div>
-        <div style="margin-top:8px">
-          <input id="todayCustomNote" type="text" maxlength="110" placeholder="Optional notes (e.g. 45s rest · focus on quick release)">
-        </div>
-        <div id="todaySavedChips" class="chips"></div>
-      </div>
-
-      <div style="margin-top:14px" class="row">
-        <span class="small muted" id="taskProgress">0 of 0 completed</span>
-        <button type="button" class="btn" id="completeBtn" data-action="toggle-complete-today">Complete day</button>
-      </div>
-    </div>
-
-    <!-- WHAT I DID TODAY + RATING + COMMENTS -->
-    <div class="panel">
-      <div class="row">
-        <div>
-          <div class="eyebrow">Daily session log</div>
-          <h3 style="margin:5px 0 0">What I did today &amp; self-rating</h3>
-        </div>
-        <span class="pill gold" id="todayRatingBadge">UNRATED</span>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="todayActualWork">What I actually did today</label>
-        <textarea id="todayActualWork" data-reflection="actualWork" data-context="today" placeholder="Example: Did team upper body + 50 wrist shots in the driveway…"></textarea>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" id="todayRatingCaption">Rate yourself (1–5)</label>
-        <div class="star-row" id="todayRatingRow"></div>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="todayComment">Comments / reflection</label>
-        <textarea id="todayComment" data-reflection="comment" data-context="today" placeholder="Example: Legs felt fresh, kept hips low on lateral shuffles…"></textarea>
-      </div>
-
-      <div class="row" style="margin-top:12px">
-        <span class="small muted">Auto-saves as you type</span>
-        <button type="button" class="btn secondary sm" data-action="save-reflection" data-context="today">Save session log</button>
-      </div>
-    </div>
-
-    <div class="notice">
-      Train smart: at 13, focus on good technique, coach supervision for weights, enough food and sleep, and recovery. Stop if something hurts. Your team sessions count—don't stack extra hard workouts on top.
-    </div>
-  </section>
-
-  <!-- ==================== PLAN VIEW ==================== -->
-  <section id="plan" class="view">
-    <div class="eyebrow">Your weekly schedule</div>
-    <h2>Training plan</h2>
-    <div class="daylist" id="dayPicker"></div>
-
-    <div class="panel">
-      <div class="row">
-        <div>
-          <div class="eyebrow" id="planDayLabel">MONDAY</div>
-          <h3 id="planTitle" style="font-size:18px;margin:6px 0">Team workout – upper body</h3>
-        </div>
-        <span class="pill" id="planTag">TEAM</span>
-      </div>
-      <p class="small muted" id="planDesc"></p>
-
-      <div id="planTasks" style="margin-top:6px"></div>
-
-      <!-- Add Custom Workout to Selected Day -->
-      <div class="add-box">
-        <div class="eyebrow" style="margin-bottom:8px">+ Add custom workout or drill to this day</div>
-        <div class="form-grid">
-          <input id="planCustomTitle" type="text" maxlength="70" placeholder="Workout / drill name">
-          <div class="sr-grid">
-            <input id="planCustomSets" type="text" maxlength="25" placeholder="Sets (e.g. 3 sets)">
-            <input id="planCustomReps" type="text" maxlength="30" placeholder="Reps/Time (e.g. 10 reps)">
-          </div>
-          <button type="button" class="btn sm" data-action="add-custom" data-context="plan">+ Add workout</button>
-        </div>
-        <div style="margin-top:8px">
-          <input id="planCustomNote" type="text" maxlength="110" placeholder="Optional notes">
-        </div>
-        <div id="planSavedChips" class="chips"></div>
-      </div>
-
-      <!-- Reflection & Rating for Selected Day -->
-      <div class="field-group" style="border-top:1px solid var(--line);padding-top:14px;margin-top:14px">
-        <label class="field-label" for="planActualWork">What I did on this day</label>
-        <textarea id="planActualWork" data-reflection="actualWork" data-context="plan" placeholder="Log what you actually did on this day…"></textarea>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" id="planRatingCaption">Rate yourself (1–5)</label>
-        <div class="star-row" id="planRatingRow"></div>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="planComment">Comments / reflection</label>
-        <textarea id="planComment" data-reflection="comment" data-context="plan" placeholder="Notes on effort, energy, or what to improve…"></textarea>
-      </div>
-
-      <div class="row" style="margin-top:14px;flex-wrap:wrap">
-        <span class="small muted" id="planStatus">Not logged</span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="btn secondary sm" data-action="save-reflection" data-context="plan">Save session log</button>
-          <button type="button" class="btn sm" id="planLogBtn" data-action="toggle-complete-plan">Log this day</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- SAVED WORKOUT LIBRARY -->
-    <div class="panel">
-      <div class="row">
-        <div>
-          <div class="eyebrow">Quick-add templates</div>
-          <h3 style="margin:4px 0 0">Saved workout library</h3>
-        </div>
-        <span class="pill" id="savedWorkoutCount">0 SAVED</span>
-      </div>
-      <p class="small muted" style="margin:6px 0 10px">Save favorite drills so you can add them to any day in 1 tap.</p>
-      <div class="form-grid">
-        <input id="libTitle" type="text" maxlength="70" placeholder="Template name (e.g. Shooting – wrist shots)">
-        <div class="sr-grid">
-          <input id="libSets" type="text" maxlength="25" placeholder="Sets (e.g. 4 sets)">
-          <input id="libReps" type="text" maxlength="30" placeholder="Reps/Time (e.g. 25 pucks)">
-        </div>
-        <button type="button" class="btn sm" data-action="save-template">Save template</button>
-      </div>
-      <div id="savedWorkoutList" style="margin-top:10px"></div>
-    </div>
-
-    <!-- EXERCISE INSTRUCTIONS -->
-    <div class="panel">
-      <div class="row" style="margin-bottom:6px">
-        <h3 style="margin:0">Exercise instructions &amp; rep targets</h3>
-        <span class="small muted">Tap to expand</span>
-      </div>
-      <div id="exerciseGuide"></div>
-    </div>
-  </section>
-
-  <!-- ==================== HISTORY VIEW ==================== -->
-  <section id="history" class="view">
-    <div class="eyebrow">Show up consistently</div>
-    <h2>Workout history</h2>
-    <div class="stats four">
-      <div class="stat"><div class="big" id="histTotal">0</div><label>LOGGED DAYS</label></div>
-      <div class="stat"><div class="big" id="histStreak">0</div><label>CURRENT STREAK</label></div>
-      <div class="stat"><div class="big" id="histBest">0</div><label>BEST STREAK</label></div>
-      <div class="stat"><div class="big" id="histAvgRating">—</div><label>AVG RATING</label></div>
-    </div>
-    <div class="panel">
-      <h3 style="margin:0 0 6px">Recent activity &amp; reflections</h3>
-      <div id="historyList" class="empty">Your completed days will appear here.</div>
-    </div>
-  </section>
-
-  <!-- ==================== GOALS VIEW ==================== -->
-  <section id="goals" class="view">
-    <div class="eyebrow">Keep your targets visible</div>
-    <h2>Personal goals</h2>
-    <div class="panel">
-      <h3>Add a goal</h3>
-      <div class="row">
-        <input id="goalInput" type="text" maxlength="90" placeholder="e.g. Improve first three strides">
-        <button type="button" class="btn" data-action="add-goal">Add</button>
-      </div>
-      <p class="small muted" style="margin:8px 0 0">Choose process goals you can control, not body or weight targets.</p>
-    </div>
-    <div class="panel">
-      <div class="row">
-        <h3 style="margin:0">My goals</h3>
-        <span class="pill" id="goalCount">0 ACTIVE</span>
-      </div>
-      <div id="goalList" class="empty">Add a goal to get started.</div>
-    </div>
-  </section>
-
-  <footer>HOCKEY DEVELOPMENT · CONSISTENCY OVER EXTRAS</footer>
-</div>
-
-<nav aria-label="Primary Navigation">
-  <div class="navinner">
-    <button type="button" class="navbtn active" data-action="nav" data-view="dashboard"><span>⌂</span>Today</button>
-    <button type="button" class="navbtn" data-action="nav" data-view="plan"><span>▤</span>Plan</button>
-    <button type="button" class="navbtn" data-action="nav" data-view="history"><span>◷</span>History</button>
-    <button type="button" class="navbtn" data-action="nav" data-view="goals"><span>◎</span>Goals</button>
+<section id="dashboard" class="view active">
+  <div class="panel hero"><div class="eyebrow">Today's mission</div><h2 id="heroTitle">Get better today.</h2><p id="heroDesc">Small, consistent work adds up. Complete today's planned session and recover well.</p><div style="margin-top:16px" class="row"><span class="pill" id="heroType">TRAINING DAY</span><button class="btn" data-action="goPlan">View workout →</button></div></div>
+  <div class="stats">
+    <div class="stat"><div class="big" id="weekCount">0/7</div><label>THIS WEEK</label></div>
+    <div class="stat"><div class="big" id="streakCount">0</div><label>DAY STREAK</label></div>
+    <div class="stat"><div class="big" id="historyCount">0</div><label>SESSIONS LOGGED</label></div>
   </div>
-</nav>
+  <div class="panel"><div class="row"><h3 style="margin:0">Weekly progress</h3><span class="small muted" id="weekPercent">0%</span></div><div class="progress"><div class="bar" id="weekBar"></div></div><div class="small muted">Your target is to complete the planned activity—not to add extra workouts.</div></div>
+  
+  <div class="panel">
+    <div class="row"><div><div class="eyebrow">Today's checklist</div><h3 id="todayWorkTitle" style="margin:6px 0 0">Loading…</h3></div><span class="pill" id="todayStatus">NOT STARTED</span></div>
+    <div id="todayTasks"></div>
+    
+    <!-- Custom Workout & Logging Section -->
+    <div class="custom-box">
+      <div class="row"><h3 style="margin:0;font-size:13px">Log what you did today</h3><span class="small muted">Rating & Notes</span></div>
+      <div class="star-rating" id="todayStars">
+        <span class="star" data-rating="1">★</span><span class="star" data-rating="2">★</span><span class="star" data-rating="3">★</span><span class="star" data-rating="4">★</span><span class="star" data-rating="5">★</span>
+      </div>
+      <textarea id="todayComment" rows="2" placeholder="How did training feel? What did you focus on today?"></textarea>
+      
+      <div style="margin-top:10px">
+        <label class="small muted" style="display:block;margin-bottom:4px">Add custom workout / extra drill:</label>
+        <div style="display:flex;gap:6px">
+          <input type="text" id="customWorkoutInput" placeholder="e.g. Shooting 100 pucks, Stickhandling">
+          <input type="text" id="customSetsReps" placeholder="Sets/Reps" style="max-width:110px">
+          <button class="btn secondary" data-action="addCustomToday">Add</button>
+        </div>
+        <div class="chip-row" id="quickTemplatesToday"></div>
+      </div>
+      <div id="todayCustomList" style="margin-top:10px"></div>
+    </div>
 
+    <div style="margin-top:14px" class="row">
+      <span class="small muted" id="taskProgress">0 of 0 completed</span>
+      <button class="btn" id="completeBtn" data-action="completeToday">Complete day</button>
+    </div>
+  </div>
+
+  <div class="notice">Train smart: at 13, focus on good technique, coach supervision for weights, enough food and sleep, and recovery. Stop if something hurts. Your team sessions count—don't stack extra hard workouts on top.</div>
+</section>
+
+<section id="plan" class="view">
+  <div class="eyebrow">Your weekly schedule</div><h2>Training plan</h2>
+  <div class="daylist" id="dayPicker"></div>
+  <div class="panel">
+    <div class="row"><div><div class="eyebrow" id="planDayLabel">MONDAY</div><h3 id="planTitle" style="font-size:18px;margin:6px 0">Team workout – upper body</h3></div><span class="pill" id="planTag">TEAM</span></div>
+    <p class="small muted" id="planDesc"></p>
+    <div id="planTasks"></div>
+    
+    <!-- Plan Day Custom Logger -->
+    <div class="custom-box">
+      <div class="row"><h3 style="margin:0;font-size:13px">Log session for this day</h3></div>
+      <div class="star-rating" id="planStars">
+        <span class="star" data-rating="1">★</span><span class="star" data-rating="2">★</span><span class="star" data-rating="3">★</span><span class="star" data-rating="4">★</span><span class="star" data-rating="5">★</span>
+      </div>
+      <textarea id="planComment" rows="2" placeholder="Notes on what you did, weights used, or how you felt..."></textarea>
+      
+      <div style="margin-top:10px">
+        <label class="small muted" style="display:block;margin-bottom:4px">Add custom workout / extra drill:</label>
+        <div style="display:flex;gap:6px">
+          <input type="text" id="planCustomInput" placeholder="Drill name (e.g. Shooting)">
+          <input type="text" id="planSetsReps" placeholder="Sets/Reps" style="max-width:110px">
+          <button class="btn secondary" data-action="addCustomPlan">Add</button>
+        </div>
+        <div class="chip-row" id="quickTemplatesPlan"></div>
+      </div>
+      <div id="planCustomList" style="margin-top:10px"></div>
+    </div>
+
+    <div class="row" style="margin-top:14px">
+      <span class="small muted" id="planStatus">Not logged</span>
+      <button class="btn" data-action="completeSelectedDay">Log this day</button>
+    </div>
+  </div>
+
+  <div class="panel"><h3>Exercise instructions & rep targets</h3><div id="exerciseGuide"></div></div>
+</section>
+
+<section id="history" class="view">
+  <div class="eyebrow">Show up consistently</div><h2>Workout history</h2>
+  <div class="stats">
+    <div class="stat"><div class="big" id="histTotal">0</div><label>LOGGED DAYS</label></div>
+    <div class="stat"><div class="big" id="histStreak">0</div><label>CURRENT STREAK</label></div>
+    <div class="stat"><div class="big" id="histBest">0</div><label>BEST STREAK</label></div>
+  </div>
+  <div class="panel"><h3>Recent activity & logs</h3><div id="historyList" class="empty">Your completed days will appear here.</div></div>
+</section>
+
+<section id="goals" class="view">
+  <div class="eyebrow">Keep your targets visible</div><h2>Personal goals</h2>
+  <div class="panel"><h3>Add a goal</h3><div class="row"><input id="goalInput" type="text" maxlength="90" placeholder="e.g. Improve first three strides"><button class="btn" data-action="addGoal">Add</button></div><p class="small muted">Choose process goals you can control, not body or weight targets.</p></div>
+  <div class="panel"><div class="row"><h3 style="margin:0">My goals</h3><span class="pill" id="goalCount">0 ACTIVE</span></div><div id="goalList" class="empty">Add a goal to get started.</div></div>
+</section>
+<footer>HOCKEY DEVELOPMENT · CONSISTENCY OVER EXTRAS</footer>
+</div>
+<nav><div class="navinner">
+<button class="navbtn active" data-view="dashboard" data-action="nav" data-target="dashboard"><span>⌂</span>Today</button>
+<button class="navbtn" data-view="plan" data-action="nav" data-target="plan"><span>▤</span>Plan</button>
+<button class="navbtn" data-view="history" data-action="nav" data-target="history"><span>◷</span>History</button>
+<button class="navbtn" data-action="nav" data-target="goals"><span>◎</span>Goals</button>
+</div></nav>
 <script>
-(function () {
-  "use strict";
-
-  const SCHEDULE = [
-    {
-      name: "Monday",
-      title: "Team workout – upper body",
-      tag: "TEAM",
-      desc: "Your coached team session. Follow your coach's plan; don't add another upper-body workout.",
-      tasks: [
-        [
-          "Coach-assigned upper body lifts",
-          "Use the exercises and loads assigned by your coach; don't add extra upper-body lifting.",
-          "2–3 sets × 8–12 reps · 60–90s rest"
-        ],
-        [
-          "Technique & control check",
-          "Move with smooth control on every rep and ask your coach if unsure about form.",
-          "Controlled 2-0-2 tempo · Stop 2 reps before failure"
-        ],
-        [
-          "Post-session recovery",
-          "Eat a balanced meal, rehydrate, and get a full night of sleep.",
-          "Balanced meal + 16–24 oz water + 8–10 hrs sleep"
-        ]
-      ]
-    },
-    {
-      name: "Tuesday",
-      title: "Team workout – lower body",
-      tag: "TEAM",
-      desc: "Your coached team lower-body session. Keep extra leg work off the schedule today.",
-      tasks: [
-        [
-          "Coach-assigned lower body lifts",
-          "Follow your coach's plan and keep extra heavy leg workouts off today's schedule.",
-          "2–3 sets × 8–10 reps · 60–90s rest"
-        ],
-        [
-          "Balance & knee tracking focus",
-          "Keep whole foot grounded and knees tracking over toes; never train through pain.",
-          "Controlled reps · Zero pain tolerance"
-        ],
-        [
-          "Lower body recovery",
-          "Hydrate, refuel with carbs and protein, and let your legs recover.",
-          "Hydrate, refuel & rest legs"
-        ]
-      ]
-    },
-    {
-      name: "Wednesday",
-      title: "Recovery + mobility",
-      tag: "RECOVERY",
-      desc: "An easier day to help you feel ready for the next session.",
-      tasks: [
-        [
-          "Easy aerobic movement",
-          "Comfortable walking or easy stationary spin if you feel good—keep effort conversational.",
-          "10–15 min easy walk or spin"
-        ],
-        [
-          "Ankle, hip & T-spine mobility",
-          "Move ankles, hips, and upper back smoothly through comfortable ranges without forcing.",
-          "2 rounds × 5–8 slow reps/side"
-        ],
-        [
-          "Soreness & fatigue check",
-          "Check how your body feels and tell a parent or coach if anything hurts.",
-          "Rate energy & tell coach/parent if anything hurts"
-        ]
-      ]
-    },
-    {
-      name: "Thursday",
-      title: "Speed + agility",
-      tag: "SPEED",
-      desc: "Only do this if you are fresh and it doesn't conflict with hockey practice or games.",
-      tasks: [
-        [
-          "Dynamic warm-up",
-          "Gradually raise heart rate and warm up hips, ankles, and hamstrings before sprinting.",
-          "5–8 min progressive movement"
-        ],
-        [
-          "Short 5–10 yard accelerations",
-          "Explosive first three strides from an athletic stance; stop before form drops.",
-          "4–5 reps × 5–10 yds · 60–90s full rest"
-        ],
-        [
-          "Lateral skating shuffles",
-          "Stay low in hockey stance and stick quiet, balanced landings.",
-          "2–3 sets × 15–20s · 45s rest"
-        ],
-        [
-          "Easy cool-down",
-          "Bring breathing down with easy walking and gentle mobility.",
-          "3–5 min walk + gentle stretch"
-        ]
-      ]
-    },
-    {
-      name: "Friday",
-      title: "Core + stability",
-      tag: "STABILITY",
-      desc: "Keep this light, especially if you have a game or hard practice coming up.",
-      tasks: [
-        [
-          "Dead bugs",
-          "Slow and controlled; keep lower back steady against the floor.",
-          "2–3 sets × 8 reps/side · 30–45s rest"
-        ],
-        [
-          "Bird dogs",
-          "Reach opposite arm and leg long while keeping hips level.",
-          "2–3 sets × 8 reps/side · 30–45s rest"
-        ],
-        [
-          "Side plank",
-          "Support on forearm and side of foot or bent knees; stop if form slips.",
-          "2 sets × 15–20s/side · 30s rest"
-        ],
-        [
-          "Readiness check",
-          "Save energy for weekend hockey—reduce volume if tired or sore.",
-          "Skip or cut to 1 set if game tomorrow"
-        ]
-      ]
-    },
-    {
-      name: "Saturday",
-      title: "Hockey / game day",
-      tag: "HOCKEY",
-      desc: "Your game or practice is the main training. No extra conditioning needed.",
-      tasks: [
-        [
-          "Game or team ice session",
-          "Your game or practice is today's main training—no extra conditioning needed.",
-          "Full effort · Counts as today's training"
-        ],
-        [
-          "Pre/post-game fuel & hydration",
-          "Eat regular balanced meals and drink water steadily before and after ice time.",
-          "Regular meals + water all day"
-        ],
-        [
-          "Post-ice recovery",
-          "Light cool-down walk/stretch after skating and a full night of sleep.",
-          "5 min easy cool-down + 8–10 hrs sleep"
-        ]
-      ]
-    },
-    {
-      name: "Sunday",
-      title: "Full recovery",
-      tag: "REST",
-      desc: "A planned rest day is part of getting better.",
-      tasks: [
-        [
-          "Complete rest day",
-          "No structured workout required—rest is when your body adapts and grows stronger.",
-          "0 structured workouts · Let body adapt"
-        ],
-        [
-          "Weekly gear & schedule prep",
-          "Pack hockey bag, check stick tape/skates, and look over next week's schedule.",
-          "Pack bag & review week ahead"
-        ],
-        [
-          "Sleep & nutrition reset",
-          "Eat well, stay hydrated, and aim for a full night's sleep.",
-          "8–10 hrs sleep + balanced meals"
-        ]
-      ]
-    }
-  ];
-
-  const GUIDES = [
-    ["Squat", "2–3 sets × 8–10 reps", "Sit hips back and down with feet about shoulder-width. Keep whole foot grounded and knees tracking in line with toes. Use bodyweight unless your coach gives you a supervised progression."],
-    ["Reverse lunge", "2–3 sets × 8 reps/leg", "Step one foot back, lower only as far as comfortable, then push through the front foot to stand. Keep your torso steady."],
-    ["Glute bridge", "2–3 sets × 10–12 reps", "Lie on your back with knees bent. Tighten your middle and lift hips until shoulders, hips and knees line up. Don't over-arch your back."],
-    ["Dead bug", "2–3 sets × 8 reps/side", "Lie on your back with arms up and knees bent. Slowly lower opposite arm and leg while keeping your back comfortably steady."],
-    ["Bird dog", "2–3 sets × 8 reps/side", "On hands and knees, reach opposite arm and leg long. Keep hips level; move slowly rather than reaching high."],
-    ["Side plank", "2 sets × 15–20s/side", "Support yourself on your forearm and the side of your foot or bent knees. Keep your body in a straight line and breathe."],
-    ["Skater step / lateral movement", "2–3 sets × 15–20s", "Move side to side with soft knees and quiet, controlled landings. Start with step-and-stick before trying bigger jumps."],
-    ["Acceleration", "4–5 reps × 5–10 yds", "Start from an athletic stance and accelerate over a short distance. Rest 60–90s fully between efforts; quality matters more than exhaustion."]
-  ];
-
-  const DEFAULT_TEMPLATES = [
-    { title: "Shooting – wrist & snap shots", sets: "4 sets", reps: "25 pucks" },
-    { title: "Stickhandling – quick hands", sets: "3 sets", reps: "2 mins" },
-    { title: "Wall passing – forehand/backhand", sets: "3 sets", reps: "20 passes" }
-  ];
-
-  const STAR_META = [
-    { val: 1, desc: "Tough" },
-    { val: 2, desc: "Okay" },
-    { val: 3, desc: "Solid" },
-    { val: 4, desc: "Strong" },
-    { val: 5, desc: "Dialed" }
-  ];
-
-  // Safe Storage Helpers
-  function readStorage(key, fallback) {
-    try {
-      const raw = window.localStorage.getItem(key);
-      if (raw === null || raw === undefined) return fallback;
-      const parsed = JSON.parse(raw);
-      return parsed !== null && parsed !== undefined ? parsed : fallback;
-    } catch (e) {
-      return fallback;
-    }
-  }
-
-  function writeStorage(key, value) {
-    try {
-      window.localStorage.setItem(key, JSON.stringify(value));
-    } catch (e) {
-      // Ignore quota/private mode errors safely
-    }
-  }
-
-  // Normalize legacy or malformed log entries safely
-  function normalizeLog(raw) {
-    if (!raw || typeof raw !== "object") {
-      return {
-        done: false,
-        checks: [],
-        customTasks: [],
-        actualWork: "",
-        rating: 0,
-        comment: "",
-        loggedAt: null
-      };
-    }
-    const safeChecks = Array.isArray(raw.checks)
-      ? raw.checks.filter(n => typeof n === "number" && Number.isFinite(n))
-      : [];
-    const safeCustom = Array.isArray(raw.customTasks)
-      ? raw.customTasks
-          .filter(item => item && typeof item === "object" && typeof item.title === "string")
-          .map(item => ({
-            title: String(item.title),
-            sets: typeof item.sets === "string" ? item.sets : "",
-            reps: typeof item.reps === "string" ? item.reps : "",
-            note: typeof item.note === "string" ? item.note : "",
-            done: Boolean(item.done)
-          }))
-      : [];
-    const ratingNum = Number(raw.rating);
-    return {
-      done: Boolean(raw.done),
-      checks: safeChecks,
-      customTasks: safeCustom,
-      actualWork: typeof raw.actualWork === "string" ? raw.actualWork : "",
-      rating: ratingNum >= 1 && ratingNum <= 5 ? Math.round(ratingNum) : 0,
-      comment: typeof raw.comment === "string" ? raw.comment : "",
-      loggedAt: typeof raw.loggedAt === "string" ? raw.loggedAt : null
-    };
-  }
-
-  function loadInitialLogs() {
-    const rawLogs = readStorage("hd_logs", {});
-    const clean = {};
-    if (rawLogs && typeof rawLogs === "object" && !Array.isArray(rawLogs)) {
-      Object.keys(rawLogs).forEach(k => {
-        clean[k] = normalizeLog(rawLogs[k]);
-      });
-    }
-    return clean;
-  }
-
-  function loadInitialGoals() {
-    const rawGoals = readStorage("hd_goals", []);
-    if (!Array.isArray(rawGoals)) return [];
-    return rawGoals
-      .filter(g => g && typeof g === "object" && typeof g.text === "string")
-      .map(g => ({ text: String(g.text), done: Boolean(g.done) }));
-  }
-
-  function loadInitialTemplates() {
-    const rawTpl = readStorage("hd_templates", null);
-    if (!Array.isArray(rawTpl)) return DEFAULT_TEMPLATES.map(t => ({ ...t }));
-    return rawTpl
-      .filter(t => t && typeof t === "object" && typeof t.title === "string")
-      .map(t => ({
-        title: String(t.title),
-        sets: typeof t.sets === "string" ? t.sets : "",
-        reps: typeof t.reps === "string" ? t.reps : ""
-      }));
-  }
-
-  // Application State
-  const state = {
-    view: "dashboard",
-    selectedDay: (new Date().getDay() + 6) % 7,
-    logs: loadInitialLogs(),
-    goals: loadInitialGoals(),
-    templates: loadInitialTemplates()
-  };
-
-  function persistAll() {
-    writeStorage("hd_logs", state.logs);
-    writeStorage("hd_goals", state.goals);
-    writeStorage("hd_templates", state.templates);
-  }
-
-  // Date & Schedule Helpers
-  const $ = id => document.getElementById(id);
-
-  function dateKey(d) {
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
-  }
-
-  function todayKey() {
-    return dateKey(new Date());
-  }
-
-  function dayIndex(d = new Date()) {
-    return (d.getDay() + 6) % 7;
-  }
-
-  function mondayOf(d) {
-    const x = new Date(d);
-    x.setHours(0, 0, 0, 0);
-    x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
-    return x;
-  }
-
-  function keyForIndex(i) {
-    const m = mondayOf(new Date());
-    m.setDate(m.getDate() + i);
-    return dateKey(m);
-  }
-
-  function scheduleForKey(k) {
-    const parts = k.split("-");
-    const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 12, 0, 0);
-    return SCHEDULE[dayIndex(d)];
-  }
-
-  function getLog(k) {
-    if (!state.logs[k]) {
-      state.logs[k] = normalizeLog(null);
-    }
-    return state.logs[k];
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, ch => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[ch]));
-  }
-
-  function formatSetsReps(sets, reps) {
-    const s = (sets || "").trim();
-    const r = (reps || "").trim();
-    if (s && r) return `${s} × ${r}`;
-    return s || r || "";
-  }
-
-  let toastTimer = null;
-  function showToast(msg) {
-    const el = $("toast");
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
-  }
-
-  // Core Mutations
-  function recalcCompletion(k) {
-    const sched = scheduleForKey(k);
-    const log = getLog(k);
-    const allBuiltInDone = sched.tasks.every((_, idx) => log.checks.includes(idx));
-    const allCustomDone = log.customTasks.every(ct => ct.done);
-    log.done = allBuiltInDone && allCustomDone;
-    if (log.done && !log.loggedAt) {
-      log.loggedAt = new Date().toISOString();
-    }
-  }
-
-  function toggleBuiltInTask(k, idx, checked) {
-    const log = getLog(k);
-    if (checked) {
-      if (!log.checks.includes(idx)) log.checks.push(idx);
-    } else {
-      log.checks = log.checks.filter(i => i !== idx);
-    }
-    recalcCompletion(k);
-    persistAll();
-    render();
-  }
-
-  function toggleCustomTask(k, idx, checked) {
-    const log = getLog(k);
-    if (log.customTasks[idx]) {
-      log.customTasks[idx].done = checked;
-      recalcCompletion(k);
-      persistAll();
-      render();
-    }
-  }
-
-  function removeCustomTask(k, idx) {
-    const log = getLog(k);
-    if (idx >= 0 && idx < log.customTasks.length) {
-      log.customTasks.splice(idx, 1);
-      recalcCompletion(k);
-      persistAll();
-      render();
-      showToast("Removed workout");
-    }
-  }
-
-  function addCustomWorkoutFromContext(context) {
-    const k = context === "today" ? todayKey() : keyForIndex(state.selectedDay);
-    const prefix = context === "today" ? "todayCustom" : "planCustom";
-    const titleEl = $(prefix + "Title");
-    const setsEl = $(prefix + "Sets");
-    const repsEl = $(prefix + "Reps");
-    const noteEl = $(prefix + "Note");
-
-    const title = titleEl.value.trim();
-    if (!title) {
-      titleEl.focus();
-      showToast("Enter a workout name first");
-      return;
-    }
-
-    const log = getLog(k);
-    log.customTasks.push({
-      title,
-      sets: setsEl.value.trim(),
-      reps: repsEl.value.trim(),
-      note: noteEl.value.trim(),
-      done: false
-    });
-    recalcCompletion(k);
-
-    titleEl.value = "";
-    setsEl.value = "";
-    repsEl.value = "";
-    noteEl.value = "";
-
-    persistAll();
-    render();
-    showToast("Workout added!");
-  }
-
-  function addTemplateToKey(k, tplIdx) {
-    const tpl = state.templates[tplIdx];
-    if (!tpl) return;
-    const log = getLog(k);
-    log.customTasks.push({
-      title: tpl.title,
-      sets: tpl.sets || "",
-      reps: tpl.reps || "",
-      note: "",
-      done: false
-    });
-    recalcCompletion(k);
-    persistAll();
-    render();
-    showToast(`Added "${tpl.title}"`);
-  }
-
-  function saveNewTemplate() {
-    const titleEl = $("libTitle");
-    const setsEl = $("libSets");
-    const repsEl = $("libReps");
-    const title = titleEl.value.trim();
-    if (!title) {
-      titleEl.focus();
-      showToast("Enter a template name");
-      return;
-    }
-    state.templates.push({
-      title,
-      sets: setsEl.value.trim(),
-      reps: repsEl.value.trim()
-    });
-    titleEl.value = "";
-    setsEl.value = "";
-    repsEl.value = "";
-    persistAll();
-    render();
-    showToast("Saved to workout library!");
-  }
-
-  function deleteTemplate(idx) {
-    if (idx >= 0 && idx < state.templates.length) {
-      state.templates.splice(idx, 1);
-      persistAll();
-      render();
-      showToast("Template removed");
-    }
-  }
-
-  function toggleDayComplete(k) {
-    const sched = scheduleForKey(k);
-    const log = getLog(k);
-    if (log.done) {
-      // Mark incomplete so user can undo accidental tap
-      log.done = false;
-      log.checks = [];
-      log.customTasks = log.customTasks.map(ct => ({ ...ct, done: false }));
-      persistAll();
-      render();
-      showToast("Marked incomplete");
-    } else {
-      log.checks = sched.tasks.map((_, i) => i);
-      log.customTasks = log.customTasks.map(ct => ({ ...ct, done: true }));
-      log.done = true;
-      log.loggedAt = new Date().toISOString();
-      persistAll();
-      render();
-      showToast("Day completed! Great work ✓");
-    }
-  }
-
-  function setRatingForKey(k, ratingVal) {
-    const log = getLog(k);
-    log.rating = log.rating === ratingVal ? 0 : ratingVal;
-    if (log.rating > 0 && !log.loggedAt) {
-      log.loggedAt = new Date().toISOString();
-    }
-    persistAll();
-    render();
-    if (log.rating > 0) {
-      const meta = STAR_META.find(m => m.val === log.rating);
-      showToast(`Rated ${log.rating}/5 ★ (${meta ? meta.desc : ""})`);
-    }
-  }
-
-  function syncReflectionInputsToState(context, explicitSave) {
-    const k = context === "today" ? todayKey() : keyForIndex(state.selectedDay);
-    const prefix = context === "today" ? "today" : "plan";
-    const actualEl = $(prefix + "ActualWork");
-    const commentEl = $(prefix + "Comment");
-    const log = getLog(k);
-
-    if (actualEl) log.actualWork = actualEl.value;
-    if (commentEl) log.comment = commentEl.value;
-    if ((log.actualWork.trim() || log.comment.trim() || log.rating > 0) && !log.loggedAt) {
-      log.loggedAt = new Date().toISOString();
-    }
-    persistAll();
-    if (explicitSave) {
-      render();
-      showToast("Saved ✓");
-    }
-  }
-
-  function addGoal() {
-    const input = $("goalInput");
-    const text = input.value.trim();
-    if (!text) {
-      input.focus();
-      return;
-    }
-    state.goals.push({ text, done: false });
-    input.value = "";
-    persistAll();
-    render();
-    showToast("Goal added!");
-  }
-
-  function toggleGoal(idx, checked) {
-    if (state.goals[idx]) {
-      state.goals[idx].done = checked;
-      persistAll();
-      render();
-    }
-  }
-
-  function deleteGoal(idx) {
-    if (idx >= 0 && idx < state.goals.length) {
-      state.goals.splice(idx, 1);
-      persistAll();
-      render();
-    }
-  }
-
-  // Stats Helpers
-  function hasActivity(log) {
-    return (
-      log.done ||
-      log.checks.length > 0 ||
-      log.customTasks.length > 0 ||
-      log.actualWork.trim().length > 0 ||
-      log.rating > 0 ||
-      log.comment.trim().length > 0
-    );
-  }
-
-  function computeWeekStats() {
-    let count = 0;
-    for (let i = 0; i < 7; i++) {
-      if (getLog(keyForIndex(i)).done) count++;
-    }
-    return count;
-  }
-
-  function computeStreaks() {
-    const cursor = new Date();
-    cursor.setHours(0, 0, 0, 0);
-    let streak = 0;
-    let k = dateKey(cursor);
-    if (!getLog(k).done) {
-      cursor.setDate(cursor.getDate() - 1);
-      k = dateKey(cursor);
-    }
-    while (getLog(k).done && streak < 730) {
-      streak++;
-      cursor.setDate(cursor.getDate() - 1);
-      k = dateKey(cursor);
-    }
-
-    let best = 0;
-    let run = 0;
-    const doneKeys = Object.keys(state.logs)
-      .filter(key => getLog(key).done)
-      .sort();
-    let prevDate = null;
-    for (const s of doneKeys) {
-      const parts = s.split("-");
-      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 12, 0, 0);
-      if (prevDate) {
-        const diffDays = Math.round((d - prevDate) / 86400000);
-        run = diffDays === 1 ? run + 1 : 1;
-      } else {
-        run = 1;
-      }
-      if (run > best) best = run;
-      prevDate = d;
-    }
-    return { streak, best };
-  }
-
-  // Render Helpers
-  function buildTasksHTML(sched, k) {
-    const log = getLog(k);
-    const builtIn = sched.tasks.map((t, i) => `
-      <label class="task">
-        <input class="check" type="checkbox" data-change="task" data-key="${k}" data-idx="${i}" ${log.checks.includes(i) ? "checked" : ""}>
-        <div class="task-body">
-          <strong>${escapeHtml(t[0])}</strong>
-          ${t[2] ? `<div><span class="req-badge">${escapeHtml(t[2])}</span></div>` : ""}
-          <p>${escapeHtml(t[1])}</p>
-        </div>
-      </label>
-    `).join("");
-
-    const custom = log.customTasks.map((ct, idx) => {
-      const sr = formatSetsReps(ct.sets, ct.reps);
-      return `
-        <div class="task">
-          <input class="check" type="checkbox" data-change="custom-task" data-key="${k}" data-idx="${idx}" ${ct.done ? "checked" : ""}>
-          <div class="task-body">
-            <strong>${escapeHtml(ct.title)} <span class="custom-badge">Added</span></strong>
-            ${sr ? `<div><span class="req-badge custom-req">${escapeHtml(sr)}</span></div>` : ""}
-            ${ct.note ? `<p>${escapeHtml(ct.note)}</p>` : ""}
-          </div>
-          <button type="button" class="del-btn" aria-label="Remove added workout" data-action="remove-custom" data-key="${k}" data-idx="${idx}">×</button>
-        </div>
-      `;
-    }).join("");
-
-    return builtIn + custom;
-  }
-
-  function buildChipsHTML(k) {
-    if (!state.templates.length) return "";
-    return state.templates.map((tpl, idx) => {
-      const sr = formatSetsReps(tpl.sets, tpl.reps);
-      return `<button type="button" class="chip" data-action="apply-template" data-key="${k}" data-idx="${idx}">+ ${escapeHtml(tpl.title)}${sr ? ` (${escapeHtml(sr)})` : ""}</button>`;
-    }).join("");
-  }
-
-  function buildStarRowHTML(k, currentRating) {
-    return STAR_META.map(m => `
-      <button type="button" class="star-btn ${currentRating === m.val ? "active" : ""}" data-action="rate" data-key="${k}" data-val="${m.val}">
-        ★ ${m.val}
-        <span>${m.desc}</span>
-      </button>
-    `).join("");
-  }
-
-  function switchView(viewName) {
-    state.view = viewName;
-    document.querySelectorAll(".view").forEach(el => {
-      el.classList.toggle("active", el.id === viewName);
-    });
-    document.querySelectorAll(".navbtn").forEach(btn => {
-      btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
-    });
-    render();
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }
-
-  function render() {
-    const now = new Date();
-    const todayIdx = dayIndex(now);
-    const todaySched = SCHEDULE[todayIdx];
-    const tKey = todayKey();
-    const tLog = getLog(tKey);
-
-    $("todayLabel").textContent = now.toLocaleDateString(undefined, {
-      weekday: "short",
-      month: "short",
-      day: "numeric"
-    });
-
-    // Hero
-    $("heroTitle").textContent = todaySched.title;
-    $("heroDesc").textContent = todaySched.desc;
-    $("heroType").textContent = todaySched.tag;
-
-    // Top Stats
-    const weekDone = computeWeekStats();
-    const streaks = computeStreaks();
-    const allKeys = Object.keys(state.logs);
-    const completedTotal = allKeys.filter(k => getLog(k).done).length;
-
-    $("weekCount").textContent = `${weekDone}/7`;
-    $("weekPercent").textContent = `${Math.round((weekDone / 7) * 100)}%`;
-    $("weekBar").style.width = `${(weekDone / 7) * 100}%`;
-    $("streakCount").textContent = String(streaks.streak);
-    $("historyCount").textContent = String(completedTotal);
-
-    // Today Checklist
-    const totalTodayItems = todaySched.tasks.length + tLog.customTasks.length;
-    const doneTodayItems =
-      tLog.checks.filter(i => i >= 0 && i < todaySched.tasks.length).length +
-      tLog.customTasks.filter(ct => ct.done).length;
-
-    $("todayWorkTitle").textContent = todaySched.title;
-    $("todayTasks").innerHTML = buildTasksHTML(todaySched, tKey);
-    $("todaySavedChips").innerHTML = buildChipsHTML(tKey);
-    $("todayStatus").textContent = tLog.done
-      ? "COMPLETED"
-      : doneTodayItems > 0
-      ? "IN PROGRESS"
-      : "NOT STARTED";
-    $("taskProgress").textContent = `${doneTodayItems} of ${totalTodayItems} completed`;
-
-    const completeBtn = $("completeBtn");
-    if (tLog.done) {
-      completeBtn.textContent = "Completed ✓ (Undo)";
-      completeBtn.className = "btn secondary";
-    } else {
-      completeBtn.textContent = "Complete day";
-      completeBtn.className = "btn";
-    }
-
-    // Today Reflection & Stars
-    if (document.activeElement !== $("todayActualWork")) {
-      $("todayActualWork").value = tLog.actualWork;
-    }
-    if (document.activeElement !== $("todayComment")) {
-      $("todayComment").value = tLog.comment;
-    }
-    $("todayRatingRow").innerHTML = buildStarRowHTML(tKey, tLog.rating);
-    const todayStarMeta = STAR_META.find(m => m.val === tLog.rating);
-    $("todayRatingBadge").textContent = tLog.rating
-      ? `${tLog.rating} / 5 — ${todayStarMeta ? todayStarMeta.desc : ""}`
-      : "UNRATED";
-    $("todayRatingCaption").textContent = tLog.rating
-      ? `Rate yourself (${tLog.rating} / 5 — ${todayStarMeta ? todayStarMeta.desc : ""})`
-      : "Rate yourself (1–5)";
-
-    // Plan View Day Picker
-    $("dayPicker").innerHTML = SCHEDULE.map((d, i) => {
-      const k = keyForIndex(i);
-      const isDone = getLog(k).done;
-      const parts = k.split("-");
-      const dayNum = Number(parts[2]);
-      return `<button type="button" class="day ${i === state.selectedDay ? "selected" : ""} ${isDone ? "done" : ""}" data-action="select-day" data-day="${i}"><b>${d.name.slice(0, 3)}</b>${dayNum}</button>`;
-    }).join("");
-
-    // Plan Selected Day Card
-    const pKey = keyForIndex(state.selectedDay);
-    const pSched = SCHEDULE[state.selectedDay];
-    const pLog = getLog(pKey);
-    const totalPlanItems = pSched.tasks.length + pLog.customTasks.length;
-    const donePlanItems =
-      pLog.checks.filter(i => i >= 0 && i < pSched.tasks.length).length +
-      pLog.customTasks.filter(ct => ct.done).length;
-
-    $("planDayLabel").textContent = pSched.name.toUpperCase();
-    $("planTitle").textContent = pSched.title;
-    $("planTag").textContent = pSched.tag;
-    $("planDesc").textContent = pSched.desc;
-    $("planTasks").innerHTML = buildTasksHTML(pSched, pKey);
-    $("planSavedChips").innerHTML = buildChipsHTML(pKey);
-    $("planStatus").textContent = pLog.done
-      ? "Completed ✓"
-      : `${donePlanItems}/${totalPlanItems} checklist items`;
-
-    const planLogBtn = $("planLogBtn");
-    if (pLog.done) {
-      planLogBtn.textContent = "Completed ✓ (Undo)";
-      planLogBtn.className = "btn secondary sm";
-    } else {
-      planLogBtn.textContent = "Log this day";
-      planLogBtn.className = "btn sm";
-    }
-
-    if (document.activeElement !== $("planActualWork")) {
-      $("planActualWork").value = pLog.actualWork;
-    }
-    if (document.activeElement !== $("planComment")) {
-      $("planComment").value = pLog.comment;
-    }
-    $("planRatingRow").innerHTML = buildStarRowHTML(pKey, pLog.rating);
-    const planStarMeta = STAR_META.find(m => m.val === pLog.rating);
-    $("planRatingCaption").textContent = pLog.rating
-      ? `Rate yourself (${pLog.rating} / 5 — ${planStarMeta ? planStarMeta.desc : ""})`
-      : "Rate yourself (1–5)";
-
-    // Saved Workout Library
-    $("savedWorkoutCount").textContent = `${state.templates.length} SAVED`;
-    $("savedWorkoutList").innerHTML = state.templates.length
-      ? state.templates.map((tpl, idx) => {
-          const sr = formatSetsReps(tpl.sets, tpl.reps);
-          return `
-            <div class="list-item">
-              <div style="flex:1;min-width:0">
-                <strong style="font-size:13px">${escapeHtml(tpl.title)}</strong>
-                ${sr ? `<div><span class="req-badge custom-req">${escapeHtml(sr)}</span></div>` : ""}
-              </div>
-              <button type="button" class="btn secondary sm" data-action="apply-template" data-key="${pKey}" data-idx="${idx}">+ Add to day</button>
-              <button type="button" class="del-btn" aria-label="Delete template" data-action="delete-template" data-idx="${idx}">×</button>
-            </div>
-          `;
-        }).join("")
-      : '<div class="small muted">No saved templates yet. Add one above to reuse anytime.</div>';
-
-    // Exercise Guide
-    $("exerciseGuide").innerHTML = GUIDES.map(g => `
-      <details>
-        <summary>
-          <span>${escapeHtml(g[0])}</span>
-          <span class="guide-sr">${escapeHtml(g[1])}</span>
-        </summary>
-        <p>${escapeHtml(g[2])}</p>
-      </details>
-    `).join("");
-
-    // History View
-    const activeEntries = allKeys.filter(k => hasActivity(getLog(k))).sort().reverse();
-    const ratings = activeEntries.map(k => getLog(k).rating).filter(r => r > 0);
-    const avgRating = ratings.length
-      ? (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1) + " ★"
-      : "—";
-
-    $("histTotal").textContent = String(completedTotal);
-    $("histStreak").textContent = String(streaks.streak);
-    $("histBest").textContent = String(streaks.best);
-    $("histAvgRating").textContent = avgRating;
-
-    $("historyList").innerHTML = activeEntries.length
-      ? activeEntries.slice(0, 40).map(k => {
-          const entry = getLog(k);
-          const sched = scheduleForKey(k);
-          const parts = k.split("-");
-          const dObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 12, 0, 0);
-          const dateNice = dObj.toLocaleDateString(undefined, {
-            weekday: "short",
-            month: "short",
-            day: "numeric"
-          });
-          const dIdx = dayIndex(dObj);
-          const inCurrentWeek = keyForIndex(dIdx) === k;
-
-          return `
-            <div class="hist-card">
-              <div class="row">
-                <div>
-                  <strong style="font-size:14px">${escapeHtml(dateNice)}</strong>
-                  <div class="small muted">Plan: ${escapeHtml(sched.title)}</div>
-                </div>
-                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
-                  ${entry.rating ? `<span class="pill gold">★ ${entry.rating}/5</span>` : ""}
-                  <span class="pill">${entry.done ? "DONE ✓" : "LOGGED"}</span>
-                  ${inCurrentWeek ? `<button type="button" class="btn secondary sm" data-action="edit-history-day" data-day="${dIdx}">Edit</button>` : ""}
-                </div>
-              </div>
-
-              ${entry.customTasks.length ? `
-                <div class="hist-tags">
-                  ${entry.customTasks.map(ct => {
-                    const sr = formatSetsReps(ct.sets, ct.reps);
-                    return `<span class="custom-badge" style="margin-left:0">${ct.done ? "✓ " : ""}${escapeHtml(ct.title)}${sr ? ` (${escapeHtml(sr)})` : ""}</span>`;
-                  }).join("")}
-                </div>
-              ` : ""}
-
-              ${entry.actualWork.trim() ? `
-                <div class="hist-box">
-                  <div class="eyebrow" style="font-size:9px;margin-bottom:3px">What I did</div>
-                  <div>${escapeHtml(entry.actualWork)}</div>
-                </div>
-              ` : ""}
-
-              ${entry.comment.trim() ? `
-                <div class="hist-box" style="border-color:#2d3b30">
-                  <div class="eyebrow" style="font-size:9px;color:var(--muted);margin-bottom:3px">Comment</div>
-                  <div class="muted">${escapeHtml(entry.comment)}</div>
-                </div>
-              ` : ""}
-            </div>
-          `;
-        }).join("")
-      : "No completed days yet. Your first logged session will show up here.";
-
-    // Goals View
-    const activeGoals = state.goals.filter(g => !g.done).length;
-    $("goalCount").textContent = `${activeGoals} ACTIVE`;
-    $("goalList").innerHTML = state.goals.length
-      ? state.goals.map((g, idx) => `
-          <div class="list-item">
-            <input class="check" type="checkbox" data-change="goal" data-idx="${idx}" ${g.done ? "checked" : ""}>
-            <span style="flex:1;font-size:13.5px;${g.done ? "text-decoration:line-through;color:var(--muted)" : ""}">${escapeHtml(g.text)}</span>
-            <button type="button" class="del-btn" aria-label="Delete goal" data-action="delete-goal" data-idx="${idx}">×</button>
-          </div>
-        `).join("")
-      : "Add a goal to get started.";
-  }
-
-  // Global Event Delegation (Clicks)
-  document.addEventListener("click", function (e) {
-    const target = e.target.closest("[data-action]");
-    if (!target) return;
-
-    const action = target.getAttribute("data-action");
-
-    if (action === "nav") {
-      const view = target.getAttribute("data-view");
-      if (view) switchView(view);
-    } else if (action === "go-plan-today") {
-      state.selectedDay = dayIndex(new Date());
-      switchView("plan");
-    } else if (action === "select-day") {
-      const day = Number(target.getAttribute("data-day"));
-      if (day >= 0 && day <= 6) {
-        state.selectedDay = day;
-        render();
-      }
-    } else if (action === "edit-history-day") {
-      const day = Number(target.getAttribute("data-day"));
-      if (day >= 0 && day <= 6) {
-        state.selectedDay = day;
-        switchView("plan");
-      }
-    } else if (action === "add-custom") {
-      const context = target.getAttribute("data-context") || "today";
-      addCustomWorkoutFromContext(context);
-    } else if (action === "remove-custom") {
-      const k = target.getAttribute("data-key");
-      const idx = Number(target.getAttribute("data-idx"));
-      if (k) removeCustomTask(k, idx);
-    } else if (action === "apply-template") {
-      const k = target.getAttribute("data-key");
-      const idx = Number(target.getAttribute("data-idx"));
-      if (k) addTemplateToKey(k, idx);
-    } else if (action === "save-template") {
-      saveNewTemplate();
-    } else if (action === "delete-template") {
-      const idx = Number(target.getAttribute("data-idx"));
-      deleteTemplate(idx);
-    } else if (action === "toggle-complete-today") {
-      toggleDayComplete(todayKey());
-    } else if (action === "toggle-complete-plan") {
-      toggleDayComplete(keyForIndex(state.selectedDay));
-    } else if (action === "rate") {
-      const k = target.getAttribute("data-key");
-      const val = Number(target.getAttribute("data-val"));
-      if (k && val) setRatingForKey(k, val);
-    } else if (action === "save-reflection") {
-      const context = target.getAttribute("data-context") || "today";
-      syncReflectionInputsToState(context, true);
-    } else if (action === "add-goal") {
-      addGoal();
-    } else if (action === "delete-goal") {
-      const idx = Number(target.getAttribute("data-idx"));
-      deleteGoal(idx);
-    }
+const schedule=[
+ {name:"Monday",title:"Team workout – upper body",tag:"TEAM",desc:"Your coached team session focusing on posture, shoulder stability, and pushing/pulling strength for board battles.",tasks:[["Push-ups","Controlled chest-to-floor reps with tight core.","3 sets × 8–12 reps · 60s rest"],["Inverted Rows","Pull chest to bar with strict form and shoulder blades locked.","3 sets × 8–10 reps · 60s rest"],["Band Pull-Aparts","Keep arms straight and squeeze shoulder blades back.","3 sets × 15 reps · 45s rest"],["Plank Shoulder Taps","Keep hips level while alternating hand taps.","3 sets × 30 sec · 45s rest"]]},
+ {name:"Tuesday",title:"Team workout – lower body",tag:"TEAM",desc:"Your coached team lower-body session built around single-leg skating power and hip drive.",tasks:[["Goblet Squats / Bodyweight Squats","Sit hips back with chest tall, full depth.","3 sets × 8–10 reps · 90s rest"],["Bulgarian Split Squats","Back foot elevated, lower hips straight down under control.","3 sets × 6–8 reps/side · 90s rest"],["Romanian Deadlifts","Hinge at hips with slight knee bend, flat back.","3 sets × 8–10 reps · 90s rest"],["Calf Raises","Full range of motion up onto toes, slow descent.","3 sets × 12–15 reps · 45s rest"]]},
+ {name:"Wednesday",title:"Recovery + mobility",tag:"RECOVERY",desc:"An active recovery day to flush out lactic acid, ease soreness, and protect joints.",tasks:[["Light Walking or Cycling","Easy pace movement to increase blood flow.","10–15 mins continuous"],["90/90 Hip Switches","Open hips smoothly from side to side on the floor.","2 sets × 8 reps/side"],["Thoracic Windmills","Open upper back rotation while lying on side.","2 sets × 8 reps/side"],["Wall Hamstring Stretches","Gentle stretch holding position without bouncing.","2 sets × 30s/leg"]]},
+ {name:"Thursday",title:"Speed + agility",tag:"SPEED",desc:"Explosive first-step acceleration and lateral change-of-direction. Only do if fresh.",tasks:[["Dynamic Warm-up","Arm circles, high knees, butt kicks, and leg swings.","5–8 mins"],["Short 5–10 Yard Accelerations","Explosive start with full recovery between sprints.","4–5 reps · 90s rest"],["Lateral Skater Bounds","Push sideways cleanly and stick landing softly.","3 sets × 5 reps/side · 60s rest"],["Pogo Hops","Stiff ankles, quick bounce off the floor.","2 sets × 10 reps · 45s rest"]]},
+ {name:"Friday",title:"Core + stability",tag:"STABILITY",desc:"Deep core control to stay balanced through physical checks and sharp turns on ice.",tasks:[["Dead Bugs","Lower opposite arm/leg while keeping lower back flat.","3 sets × 8 reps/side · 45s rest"],["Bird Dogs","Extend opposite arm/leg from all-fours without twisting hips.","3 sets × 8 reps/side · 45s rest"],["Side Plank with Reach","Hold side plank and thread arm under torso.","2 sets × 20–30s/side"],["Hollow Body Hold","Press lower back into floor with shoulders and legs raised.","3 sets × 20–30s · 45s rest"]]},
+ {name:"Saturday",title:"Hockey / game day",tag:"HOCKEY",desc:"Your game or practice is the main training. No extra conditioning needed.",tasks:[["Pre-Game Prep & Stickhandling","Light dynamic warmup and 5 mins soft hands stickhandling.","10–15 mins"],["Game / Team Practice","Main training session. Push hard and compete.","60–90 mins"],["Post-Hockey Recovery","Hydrate well, eat a balanced meal, and get 8+ hours sleep.","Post-game routine"]]},
+ {name:"Sunday",title:"Full recovery",tag:"REST",desc:"A planned rest day is essential for muscle repair and mental reset.",tasks:[["Complete Rest Day","No structured workout or conditioning required.","Rest & Recharge"],["Gear Prep & Schedule Check","Air out equipment and review the week ahead.","10 mins"],["Hydration & Nutrition","Drink plenty of water and eat nutritious meals.-","All day"]]}
+];
+const guides=[
+["Squat","Sit hips back and down with feet about shoulder-width. Keep whole foot grounded and knees tracking in line with toes. Target: 3 sets × 8–10 reps."],
+["Reverse lunge","Step one foot back, lower only as far as comfortable, then push through the front foot to stand. Target: 3 sets × 8 reps/side."],
+["Push-ups","Keep core tight, lower chest to the floor with elbows tucked at 45 degrees. Target: 3 sets × 8–12 reps."],
+["Inverted row","Pull chest to bar with strict form and shoulder blades locked. Target: 3 sets × 8–10 reps."],
+["Glute bridge","Lie on your back with knees bent. Tighten your middle and lift hips until shoulders, hips and knees line up. Target: 3 sets × 10–12 reps."],
+["Dead bug","Lie on your back with arms up and knees bent. Slowly lower opposite arm and leg while keeping your back steady. Target: 3 sets × 8 reps/side."],
+["Bird dog","On hands and knees, reach opposite arm and leg long. Keep hips level. Target: 3 sets × 8 reps/side."],
+["Side plank","Support yourself on your forearm and the side of your foot or knees. Keep your body straight. Target: 3 sets × 20–30s."],
+["Skater step / lateral movement","Move side to side with soft knees and quiet, controlled landings. Target: 3 sets × 5 reps/side."],
+["Acceleration","Start from an athletic stance and accelerate over a short distance with full recovery. Target: 4–5 reps × 5–10 yds."]
+];
+const templates=["Shooting 100 pucks","10 mins stickhandling","Passing against wall","Agility ladder drills","Extra core circuit"];
+
+const $=id=>document.getElementById(id);
+const todayKey=()=>new Date().toLocaleDateString('en-CA');
+const dateKey=d=>d.toLocaleDateString('en-CA');
+const read=(k,fb)=>{try{return JSON.parse(localStorage.getItem(k))??fb}catch{return fb}};
+
+let logs=read('hd_logs',{}), goals=read('hd_goals',[]), selected=(new Date().getDay()+6)%7;
+const save=()=>{try{localStorage.setItem('hd_logs',JSON.stringify(logs));localStorage.setItem('hd_goals',JSON.stringify(goals))}catch{}};
+
+function mondayOf(d){let x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function keyForIndex(i){let m=mondayOf(new Date());m.setDate(m.getDate()+i);return dateKey(m)}
+function dayIndex(d=new Date()){return (d.getDay()+6)%7}
+function logFor(k){return logs[k]||{done:false,checks:[],rating:0,comment:'',custom:[]}}
+
+function taskHTML(day,k){
+  let log=logFor(k);
+  return day.tasks.map((t,i)=>`
+    <label class="task">
+      <input class="check" type="checkbox" data-key="${k}" data-taskidx="${i}" ${log.checks.includes(i)?'checked':''}>
+      <span>
+        <strong>${t[0]}</strong>
+        <p>${t[1]}</p>
+        <span class="target-badge">${t[2]}</span>
+      </span>
+    </label>`).join('');
+}
+
+function customListHTML(k){
+  let log=logFor(k);
+  if(!log.custom || log.custom.length===0) return '<div class="small muted">No custom workouts added yet.</div>';
+  return log.custom.map((c,i)=>`
+    <div class="row" style="background:#0d130f;padding:8px 12px;border-radius:10px;margin-top:6px;border:1px solid var(--line)">
+      <div><strong>${escapeHtml(c.name)}</strong>${c.sets?` <span class="pill">${escapeHtml(c.sets)}</span>`:''}</div>
+      <button class="btn secondary" style="padding:4px 8px;font-size:11px" data-action="removeCustom" data-key="${k}" data-idx="${i}">×</button>
+    </div>`).join('');
+}
+
+function renderTemplates(targetId, inputId, setsId, dateKeyStr){
+  const container=$(targetId);
+  if(!container)return;
+  container.innerHTML=templates.map(t=>`<button class="chip" data-action="useTemplate" data-t="${t}" data-input="${inputId}" data-sets="${setsId}">+ ${t}</button>`).join('');
+}
+
+function renderStars(containerId, rating, dateKeyStr){
+  const container=$(containerId);
+  if(!container)return;
+  container.querySelectorAll('.star').forEach(s=>{
+    let r=parseInt(s.dataset.rating);
+    s.classList.toggle('active',r<=rating);
   });
+}
 
-  // Global Event Delegation (Checkboxes)
-  document.addEventListener("change", function (e) {
-    const target = e.target;
-    if (!target || !target.matches("[data-change]")) return;
+function weekStats(){let n=0;for(let i=0;i<7;i++)if(logFor(keyForIndex(i)).done)n++;return n}
+function streakStats(){
+  let cursor=new Date();cursor.setHours(0,0,0,0);let streak=0;let k=dateKey(cursor);
+  if(!logFor(k).done){cursor.setDate(cursor.getDate()-1);k=dateKey(cursor)}
+  while(logFor(k).done&&streak<365){streak++;cursor.setDate(cursor.getDate()-1);k=dateKey(cursor)}
+  let best=0,run=0;let keys=Object.keys(logs).filter(x=>logs[x].done).sort();let prev=null;
+  for(const s of keys){let d=new Date(s+'T12:00:00');if(prev){let diff=(d-prev)/86400000;run=diff===1?run+1:1}else run=1;best=Math.max(best,run);prev=d}
+  return {streak,best}
+}
 
-    const kind = target.getAttribute("data-change");
-    const idx = Number(target.getAttribute("data-idx"));
-    const checked = Boolean(target.checked);
-
-    if (kind === "task") {
-      const k = target.getAttribute("data-key");
-      if (k) toggleBuiltInTask(k, idx, checked);
-    } else if (kind === "custom-task") {
-      const k = target.getAttribute("data-key");
-      if (k) toggleCustomTask(k, idx, checked);
-    } else if (kind === "goal") {
-      toggleGoal(idx, checked);
-    }
-  });
-
-  // Global Event Delegation (Auto-save Textareas)
-  document.addEventListener("input", function (e) {
-    const target = e.target;
-    if (!target || !target.matches("[data-reflection]")) return;
-    const context = target.getAttribute("data-context") || "today";
-    syncReflectionInputsToState(context, false);
-  });
-
-  // Enter Key Shortcuts for Inputs
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Enter") return;
-    const id = e.target && e.target.id;
-    if (!id) return;
-
-    if (id === "goalInput") {
-      e.preventDefault();
-      addGoal();
-    } else if (id.startsWith("todayCustom")) {
-      e.preventDefault();
-      addCustomWorkoutFromContext("today");
-    } else if (id.startsWith("planCustom")) {
-      e.preventDefault();
-      addCustomWorkoutFromContext("plan");
-    } else if (id.startsWith("lib")) {
-      e.preventDefault();
-      saveNewTemplate();
-    }
-  });
-
-  // Anti-Zoom Protections (Pinch, Double-Tap, iOS Gestures & Desktop Ctrl/Cmd Zoom)
-  let lastTouchEnd = 0;
-
-  document.addEventListener("touchstart", function (e) {
-    if (e.touches && e.touches.length > 1) {
-      e.preventDefault();
-    }
-  }, { passive: false });
-
-  document.addEventListener("touchmove", function (e) {
-    if ((e.touches && e.touches.length > 1) || (typeof e.scale === "number" && e.scale !== 1)) {
-      e.preventDefault();
-    }
-  }, { passive: false });
-
-  document.addEventListener("touchend", function (e) {
-    const now = Date.now();
-    const targetTag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
-    const isTextField = targetTag === "INPUT" || targetTag === "TEXTAREA" || targetTag === "SELECT";
-    if (!isTextField && now - lastTouchEnd <= 300) {
-      e.preventDefault();
-    }
-    lastTouchEnd = now;
-  }, { passive: false });
-
-  ["gesturestart", "gesturechange", "gestureend"].forEach(function (evtName) {
-    document.addEventListener(evtName, function (e) {
-      e.preventDefault();
-    }, { passive: false });
-  });
-
-  document.addEventListener("wheel", function (e) {
-    if (e.ctrlKey || e.metaKey) {
-      e.preventDefault();
-    }
-  }, { passive: false });
-
-  document.addEventListener("keydown", function (e) {
-    if ((e.ctrlKey || e.metaKey) && (e.key === "+" || e.key === "-" || e.key === "=" || e.key === "_" || e.key === "0")) {
-      e.preventDefault();
-    }
-  });
-
-  // Safe Service Worker Registration
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-      try {
-        navigator.serviceWorker.register("./sw.js").catch(function () {});
-      } catch (err) {
-        // Ignore if blocked in preview/sandbox
-      }
-    });
-  }
-
-  // Initial Render
+function go(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));
+  document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.target===v));
   render();
-})();
+  window.scrollTo(0,0);
+}
+
+function render(){
+  let now=new Date(),idx=dayIndex(),day=schedule[idx],k=todayKey(),l=logFor(k);
+  $('todayLabel').innerHTML=now.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+  $('heroTitle').textContent=day.title;$('heroDesc').textContent=day.desc;$('heroType').textContent=day.tag;
+  $('todayWorkTitle').textContent=day.title;$('todayTasks').innerHTML=taskHTML(day,k);
+  $('todayStatus').textContent=l.done?'COMPLETED':(l.checks.length>0||l.custom?.length>0?'IN PROGRESS':'NOT STARTED');
+  $('taskProgress').textContent=`${l.checks.length} of ${day.tasks.length} completed`;
+  $('completeBtn').textContent=l.done?'Completed ✓':'Complete day';$('completeBtn').disabled=l.done;
+  
+  $('todayComment').value=l.comment||'';
+  renderStars('todayStars',l.rating||0,k);
+  $('todayCustomList').innerHTML=customListHTML(k);
+  renderTemplates('quickTemplatesToday','customWorkoutInput','customSetsReps',k);
+
+  const w=weekStats(),st=streakStats(),total=Object.values(logs).filter(x=>logs[x].done).length;
+  $('weekCount').textContent=`${w}/7`;$('weekPercent').textContent=Math.round(w/7*100)+'%';$('weekBar').style.width=(w/7*100)+'%';
+  $('streakCount').textContent=st.streak;$('historyCount').textContent=total;
+
+  $('dayPicker').innerHTML=schedule.map((d,i)=>{
+    let kk=keyForIndex(i),done=logFor(kk).done;
+    return `<button class="day ${i===selected?'selected':''} ${done?'done':''}" data-action="selectDay" data-index="${i}"><b>${d.name.slice(0,3)}</b>${new Date(kk+'T12:00:00').getDate()}</button>`
+  }).join('');
+
+  let pk=keyForIndex(selected),pd=schedule[selected],pl=logFor(pk);
+  $('planDayLabel').textContent=pd.name.toUpperCase();$('planTitle').textContent=pd.title;
+  $('planTag').textContent=pd.tag;$('planDesc').textContent=pd.desc;
+  $('planTasks').innerHTML=taskHTML(pd,pk);
+  $('planStatus').textContent=pl.done?'Completed ✓':`${pl.checks.length}/${pd.tasks.length} items completed`;
+  $('planComment').value=pl.comment||'';
+  renderStars('planStars',pl.rating||0,pk);
+  $('planCustomList').innerHTML=customListHTML(pk);
+  renderTemplates('quickTemplatesPlan','planCustomInput','planSetsReps',pk);
+
+  $('exerciseGuide').innerHTML=guides.map(g=>`<details><summary>${g[0]}</summary><p>${g[1]}</p></details>`).join('');
+  $('histTotal').textContent=total;$('histStreak').textContent=st.streak;$('histBest').textContent=st.best;
+
+  let entries=Object.keys(logs).filter(x=>logs[x].done||logs[x].custom?.length>0||logs[x].comment).sort().reverse().slice(0,30);
+  $('historyList').innerHTML=entries.length?entries.map(x=>{
+    let dKey=(new Date(x+'T12:00:00').getDay()+6)%7;
+    let sPlan=schedule[dKey];
+    let lg=logFor(x);
+    let stars='★'.repeat(lg.rating||0)+'☆'.repeat(5-(lg.rating||0));
+    return `<div style="padding:12px 0;border-bottom:1px solid var(--line)">
+      <div class="row"><div><strong style="font-size:13px">${new Date(x+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</strong><div class="small muted">${sPlan.title}</div></div><span class="pill">${lg.done?'DONE ✓':'LOGGED'}</span></div>
+      ${lg.rating?`<div style="color:var(--green);font-size:13px;margin-top:4px">${stars}</div>`:''}
+      ${lg.comment?`<p class="small" style="margin:4px 0;color:var(--white)">"${escapeHtml(lg.comment)}"</p>`:''}
+      ${lg.custom?.length?`<div class="small muted" style="margin-top:4px">Custom: ${lg.custom.map(c=>c.name+(c.sets?` (${c.sets})`:'')).join(', ')}</div>`:''}
+    </div>`
+  }).join(''):'No completed days yet. Your first logged session will show up here.';
+
+  $('goalCount').textContent=goals.filter(g=>!g.done).length+' ACTIVE';
+  $('goalList').innerHTML=goals.length?goals.map((g,i)=>`<div class="goal"><input class="check" type="checkbox" data-action="toggleGoal" data-idx="${i}" ${g.done?'checked':''}><span style="${g.done?'text-decoration:line-through;color:var(--muted)':''}">${escapeHtml(g.text)}</span><button class="btn secondary" style="padding:7px 9px" data-action="deleteGoal" data-idx="${i}">×</button></div>`).join(''):'Add a goal to get started.';
+}
+
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+// Event delegation for all clicks & changes
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-action]');
+  if(!btn)return;
+  const action=btn.dataset.action;
+  
+  if(action==='goPlan'){go('plan');}
+  else if(action==='nav'){go(btn.dataset.target);}
+  else if(action==='selectDay'){selected=parseInt(btn.dataset.index);render();}
+  else if(action==='completeToday'){
+    let k=todayKey(),d=schedule[dayIndex()];
+    let l=logFor(k);l.done=true;l.checks=d.tasks.map((_,i)=>i);l.loggedAt=new Date().toISOString();
+    logs[k]=l;save();render();
+  }
+  else if(action==='completeSelectedDay'){
+    let k=keyForIndex(selected),d=schedule[selected];
+    let l=logFor(k);l.done=true;l.checks=d.tasks.map((_,i)=>i);l.loggedAt=new Date().toISOString();
+    logs[k]=l;save();render();
+  }
+  else if(action==='addCustomToday'){
+    let k=todayKey(),input=$('customWorkoutInput'),setsInput=$('customSetsReps');
+    let val=input.value.trim();if(!val)return;
+    let l=logFor(k);l.custom=l.custom||[];l.custom.push({name:val,sets:setsInput.value.trim()});
+    logs[k]=l;input.value='';setsInput.value='';save();render();
+  }
+  else if(action==='addCustomPlan'){
+    let k=keyForIndex(selected),input=$('planCustomInput'),setsInput=$('planSetsReps');
+    let val=input.value.trim();if(!val)return;
+    let l=logFor(k);l.custom=l.custom||[];l.custom.push({name:val,sets:setsInput.value.trim()});
+    logs[k]=l;input.value='';setsInput.value='';save();render();
+  }
+  else if(action==='useTemplate'){
+    let t=btn.dataset.t, inputId=btn.dataset.input, setsId=btn.dataset.sets;
+    $(inputId).value=t;
+    $(setsId).focus();
+  }
+  else if(action==='removeCustom'){
+    let k=btn.dataset.key, idx=parseInt(btn.dataset.idx);
+    let l=logFor(k);if(l.custom){l.custom.splice(idx,1);logs[k]=l;save();render();}
+  }
+  else if(action==='addGoal'){
+    let input=$('goalInput'),v=input.value.trim();if(!v)return;
+    goals.push({text:v,done:false});input.value='';save();render();
+  }
+  else if(action==='deleteGoal'){
+    goals.splice(parseInt(btn.dataset.idx),1);save();render();
+  }
+});
+
+// Star rating clicks
+document.addEventListener('click',e=>{
+  const star=e.target.closest('.star');
+  if(!star)return;
+  const rating=parseInt(star.dataset.rating);
+  const isPlan=star.closest('#plan');
+  const k=isPlan?keyForIndex(selected):todayKey();
+  let l=logFor(k);l.rating=rating;logs[k]=l;save();render();
+});
+
+// Checkboxes toggle
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.classList.contains('check') && t.dataset.key){
+    let k=t.dataset.key, i=parseInt(t.dataset.taskidx), v=t.checked;
+    let dayObj = (k===todayKey()) ? schedule[dayIndex()] : schedule[(new Date(k+'T12:00:00').getDay()+6)%7];
+    let l=logFor(k);l.checks=l.checks||[];
+    l.checks=v?[...new Set([...l.checks,i])]:l.checks.filter(x=>x!==i);
+    l.done=l.checks.length===dayObj.tasks.length;
+    logs[k]=l;save();render();
+  } else if(t.dataset.action==='toggleGoal'){
+    goals[parseInt(t.dataset.idx)].done=t.checked;save();render();
+  }
+});
+
+// Comments auto-save on input
+document.addEventListener('input',e=>{
+  if(e.target.id==='todayComment'){
+    let k=todayKey(),l=logFor(k);l.comment=e.target.value;logs[k]=l;save();
+  } else if(e.target.id==='planComment'){
+    let k=keyForIndex(selected),l=logFor(k);l.comment=e.target.value;logs[k]=l;save();
+  }
+});
+
+// Goal enter key
+$('goalInput').addEventListener('keydown',e=>{if(e.key==='Enter'){
+  let v=$('goalInput').value.trim();if(!v)return;
+  goals.push({text:v,done:false});$('goalInput').value='';save();render();
+}});
+
+// Disable pinch zoom & double-tap zoom gestures globally
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+let lastTouch=0;
+document.addEventListener('touchend',e=>{
+  let now=Date.now();
+  if(now-lastTouch<=300)e.preventDefault();
+  lastTouch=now;
+},{passive:false});
+
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
 </script>
-</body>
-</html>
+</body></html>
